@@ -1,0 +1,2981 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Armor &amp; Altar — A Brotherhood for Desperate Dads | DESPERATE DAD DEVOTIONALS AND DEVELOPMENT</title>
+  <style>
+    /* =====================================================================
+       DESIGN TOKENS & SELF-CONTAINED RESPONSIVE STYLES (100% OFFLINE)
+       ===================================================================== */
+    :root {
+      --bg-obsidian: #090b10;
+      --bg-slate: #111622;
+      --bg-card: #161c2b;
+      --bg-elevated: #1e263b;
+      --border-subtle: rgba(148, 163, 184, 0.18);
+      --border-gold: rgba(242, 193, 90, 0.45);
+      --gold: #d49a36;
+      --gold-bright: #f2c15a;
+      --crimson: #8e1c1c;
+      --crimson-bright: #cf2e2e;
+      --emerald: #10b981;
+      --text-main: #f5f1e8;
+      --text-muted: #9aa5b8;
+      --font-display: Georgia, "Times New Roman", serif;
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 20px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--bg-obsidian);
+      background-image:
+        radial-gradient(circle at 12% 0%, rgba(212, 154, 54, 0.11) 0%, transparent 45%),
+        radial-gradient(circle at 88% 8%, rgba(142, 28, 28, 0.14) 0%, transparent 42%),
+        radial-gradient(circle at 50% 100%, rgba(242, 193, 90, 0.05) 0%, transparent 55%);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .font-display {
+      font-family: var(--font-display);
+      letter-spacing: 0.02em;
+    }
+
+    .font-mono {
+      font-family: var(--font-mono);
+    }
+
+    /* Layout Container */
+    .container {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding-left: 16px;
+      padding-right: 16px;
+    }
+
+    /* Cards & Surfaces */
+    .card {
+      background: linear-gradient(180deg, rgba(22, 28, 43, 0.96) 0%, rgba(17, 22, 34, 0.98) 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .card-gold {
+      background: linear-gradient(180deg, rgba(26, 33, 51, 0.98) 0%, rgba(16, 20, 31, 0.99) 100%);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.42), 0 0 0 1px rgba(212, 154, 54, 0.08) inset;
+    }
+
+    .inset-box {
+      background-color: var(--bg-obsidian);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+
+    /* Typography Helpers */
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold-bright);
+    }
+
+    .muted {
+      color: var(--text-muted);
+    }
+
+    .small {
+      font-size: 12.5px;
+    }
+
+    .xs {
+      font-size: 11.5px;
+    }
+
+    /* Buttons */
+    button, .btn {
+      font-family: var(--font-sans);
+      cursor: pointer;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      font-weight: 600;
+      font-size: 13px;
+      padding: 10px 14px;
+      min-height: 40px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.12s ease, color 0.18s ease;
+      color: var(--text-main);
+      background-color: var(--bg-elevated);
+      text-decoration: none;
+    }
+
+    button:hover, .btn:hover {
+      border-color: rgba(242, 193, 90, 0.45);
+      background-color: #27324d;
+    }
+
+    button:active, .btn:active {
+      transform: scale(0.985);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-bright) 0%, var(--gold) 100%);
+      color: #090b10;
+      font-weight: 800;
+      border-color: var(--gold-bright);
+    }
+
+    .btn-gold:hover {
+      background: linear-gradient(135deg, #f9d178 0%, var(--gold-bright) 100%);
+      color: #090b10;
+      border-color: #f9d178;
+    }
+
+    .btn-ghost {
+      background-color: var(--bg-obsidian);
+      border-color: var(--border-subtle);
+      color: var(--text-muted);
+    }
+
+    .btn-ghost:hover {
+      color: var(--text-main);
+      border-color: var(--border-gold);
+    }
+
+    .btn-crimson {
+      background-color: rgba(142, 28, 28, 0.35);
+      border-color: rgba(207, 46, 46, 0.55);
+      color: #ffd6d6;
+    }
+
+    .btn-crimson:hover {
+      background-color: rgba(142, 28, 28, 0.6);
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      min-height: 32px;
+      font-size: 11.5px;
+      border-radius: var(--radius-sm);
+    }
+
+    /* Inputs & Selects */
+    input[type="text"],
+    input[type="time"],
+    select,
+    textarea {
+      width: 100%;
+      background-color: var(--bg-obsidian);
+      color: var(--text-main);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      font-size: 13.5px;
+      font-family: var(--font-sans);
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--gold-bright);
+      box-shadow: 0 0 0 3px rgba(242, 193, 90, 0.14);
+    }
+
+    label.field-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background-color: rgba(17, 22, 34, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 12px 0;
+    }
+
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .emblem-box {
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .brand-badge {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background-color: rgba(142, 28, 28, 0.35);
+      border: 1px solid rgba(207, 46, 46, 0.55);
+      color: var(--gold-bright);
+    }
+
+    .brand-sub {
+      margin: 2px 0 0;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .clock-chip {
+      background-color: var(--bg-obsidian);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 6px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .clock-divider {
+      width: 1px;
+      height: 28px;
+      background-color: var(--border-subtle);
+    }
+
+    /* Navigation Tabs */
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 16px 0 12px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .tab-btn {
+      background-color: var(--bg-slate);
+      color: var(--text-muted);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--gold-bright) 0%, var(--gold) 100%);
+      color: #090b10;
+      font-weight: 800;
+      border-color: var(--gold-bright);
+    }
+
+    /* Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .watch-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .wall-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .watch-layout,
+      .wall-layout,
+      .grid-3 {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .grid-2 {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .brand-title {
+        font-size: 16px;
+      }
+    }
+
+    /* Study Sections & Speaking Highlight */
+    .study-section {
+      background-color: rgba(9, 11, 16, 0.78);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 12px;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .study-section.speaking-now {
+      border-left: 4px solid var(--gold-bright);
+      border-color: var(--border-gold);
+      background: linear-gradient(90deg, rgba(212, 154, 54, 0.14) 0%, rgba(142, 28, 28, 0.07) 100%);
+    }
+
+    .pulse-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: #475569;
+      flex-shrink: 0;
+    }
+
+    .pulse-dot.active {
+      background-color: var(--gold-bright);
+      box-shadow: 0 0 0 6px rgba(242, 193, 90, 0.22);
+    }
+
+    /* Timer & Progress Bar */
+    .timer-display {
+      font-family: var(--font-mono);
+      font-size: 46px;
+      font-weight: 700;
+      text-align: center;
+      color: var(--text-main);
+      letter-spacing: 0.04em;
+      margin: 6px 0;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background-color: var(--bg-elevated);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--crimson-bright), var(--gold), var(--gold-bright));
+      transition: width 0.4s ease;
+    }
+
+    /* Battle Front Chips */
+    .front-pill {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background-color: rgba(212, 154, 54, 0.15);
+      border: 1px solid rgba(242, 193, 90, 0.38);
+      color: var(--gold-bright);
+    }
+
+    .avenue-btn {
+      width: 100%;
+      text-align: left;
+      justify-content: space-between;
+      background-color: rgba(9, 11, 16, 0.75);
+      border: 1px solid var(--border-subtle);
+      padding: 12px 14px;
+    }
+
+    .avenue-btn.selected {
+      background-color: var(--bg-elevated);
+      border-color: var(--gold-bright);
+      color: var(--text-main);
+    }
+
+    /* Modals & Overlays */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background-color: rgba(5, 7, 11, 0.88);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 680px;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    /* Toast Notification */
+    .toast-box {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 80;
+      max-width: 360px;
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--gold-bright);
+      color: var(--text-main);
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .guard-banner {
+      position: fixed;
+      top: 74px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 75;
+      width: calc(100% - 32px);
+      max-width: 820px;
+      background-color: #6b1414;
+      border: 1px solid var(--crimson-bright);
+      color: var(--text-main);
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .feed-scroll {
+      max-height: 520px;
+      overflow-y: auto;
+      padding-right: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .site-footer {
+      margin-top: 40px;
+      padding: 18px 0;
+      border-top: 1px solid var(--border-subtle);
+      background-color: rgba(17, 22, 34, 0.85);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    @keyframes gentlePulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(242, 193, 90, 0.35); }
+      50% { box-shadow: 0 0 0 14px rgba(242, 193, 90, 0); }
+    }
+
+    .wake-glow {
+      animation: gentlePulse 3s infinite ease-in-out;
+    }
+
+
+    /* =====================================================================
+       ARMOR & ALTAR — DAWN ALTAR VISUAL SYSTEM / UX REFINEMENT
+       Preserves the original offline app and its existing feature logic.
+       ===================================================================== */
+    :root {
+      --bg-obsidian: #0b0d10;
+      --bg-slate: #121619;
+      --bg-card: #171d1d;
+      --bg-elevated: #222a27;
+      --border-subtle: rgba(215, 211, 190, 0.14);
+      --border-gold: rgba(198, 160, 91, 0.42);
+      --gold: #b98a45;
+      --gold-bright: #e2c18a;
+      --crimson: #70413b;
+      --crimson-bright: #a76b5e;
+      --emerald: #8ca88f;
+      --text-main: #f0eee7;
+      --text-muted: #a6aaa1;
+      --radius-sm: 7px;
+      --radius-md: 10px;
+      --radius-lg: 13px;
+      --radius-xl: 17px;
+    }
+
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    body {
+      background-color: #0b0d10;
+      background-image:
+        linear-gradient(180deg, rgba(13, 17, 17, .1), rgba(8, 10, 11, .94) 72%),
+        radial-gradient(ellipse at 50% -12%, rgba(189, 139, 72, .22), transparent 48%),
+        radial-gradient(ellipse at 92% 34%, rgba(89, 105, 89, .10), transparent 36%);
+      background-attachment: fixed;
+      line-height: 1.65;
+    }
+    ::selection { background: rgba(226,193,138,.28); color: #fff; }
+    :focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 3px; }
+    .skip-link {
+      position: fixed; left: 12px; top: 10px; z-index: 120;
+      transform: translateY(-160%); padding: 10px 14px;
+      color: #111; background: var(--gold-bright); border-radius: 8px;
+      font-weight: 800; text-decoration: none;
+    }
+    .skip-link:focus { transform: translateY(0); }
+
+    .site-header {
+      background: rgba(12, 16, 16, .92);
+      border-bottom-color: rgba(226,193,138,.18);
+      padding: 13px 0;
+    }
+    .emblem-box {
+      background: linear-gradient(145deg, #222a27, #111615);
+      border-radius: 50%; border-color: rgba(226,193,138,.55);
+      box-shadow: 0 0 28px rgba(185,138,69,.10), inset 0 0 0 4px rgba(255,255,255,.018);
+    }
+    .brand-title { letter-spacing: .09em; font-size: 17px; }
+    .brand-badge {
+      color: var(--gold-bright); background: rgba(185,138,69,.10);
+      border: 1px solid rgba(226,193,138,.25); letter-spacing: .10em;
+    }
+    .brand-sub { letter-spacing: .015em; }
+    .clock-chip { background: rgba(6,9,9,.72); border-color: var(--border-subtle); }
+
+    .container { max-width: 1320px; padding-left: 22px; padding-right: 22px; }
+    .tab-bar {
+      position: sticky; top: 78px; z-index: 35;
+      display: flex; flex-wrap: nowrap; gap: 7px;
+      padding: 12px 0 13px; margin-bottom: 4px;
+      background: linear-gradient(180deg, rgba(11,13,16,.97), rgba(11,13,16,.88));
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(226,193,138,.13);
+    }
+    .tab-btn {
+      flex: 1 1 0; min-width: 0; white-space: nowrap;
+      padding: 11px 13px; min-height: 44px;
+      border-radius: 7px; background: rgba(255,255,255,.025);
+      border-color: rgba(255,255,255,.08); font-size: 12px;
+      letter-spacing: .025em;
+    }
+    .tab-btn.active {
+      color: #17130d; background: linear-gradient(135deg,#e7cca0,#b98a45);
+      border-color: #e2c18a; box-shadow: 0 5px 18px rgba(185,138,69,.16);
+    }
+    .card, .card-gold {
+      border-radius: 12px; padding: 23px;
+      box-shadow: 0 16px 38px rgba(0,0,0,.22);
+    }
+    .card { background: linear-gradient(155deg, rgba(25,32,30,.97), rgba(16,21,20,.98)); }
+    .card-gold {
+      background: linear-gradient(155deg, rgba(35,39,32,.98), rgba(18,23,21,.99));
+      border-color: rgba(226,193,138,.36);
+      box-shadow: 0 16px 38px rgba(0,0,0,.25), inset 0 1px rgba(255,255,255,.025);
+    }
+    .inset-box, .study-section {
+      background: rgba(7,10,10,.48); border-color: rgba(220,220,200,.12);
+      border-radius: 9px;
+    }
+    .study-section { padding: 18px; margin-bottom: 13px; }
+    .study-section.speaking-now {
+      border-left: 3px solid var(--gold-bright);
+      background: linear-gradient(90deg, rgba(185,138,69,.13), rgba(185,138,69,.025));
+    }
+    .eyebrow { letter-spacing: .14em; color: var(--gold-bright); }
+    .muted { color: #a6aaa1; }
+    h1, h2, h3, .font-display { text-wrap: balance; }
+    .font-display { letter-spacing: .012em; }
+    button, .btn { min-height: 42px; border-radius: 8px; }
+    button:hover, .btn:hover { border-color: rgba(226,193,138,.6); background-color: #2a332e; }
+    .btn-gold { background: linear-gradient(135deg,#e7cca0,#b98a45); color: #17130d; border-color: #e2c18a; }
+    .btn-gold:hover { background: linear-gradient(135deg,#f0d9b5,#d1a45e); color: #17130d; }
+    .btn-ghost { background: rgba(7,10,10,.5); }
+    input[type="text"], input[type="time"], select, textarea {
+      background: rgba(6,9,9,.72); border-color: rgba(220,220,200,.17);
+      border-radius: 8px; padding: 12px 13px; min-height: 44px;
+    }
+    textarea { line-height: 1.6; }
+    .field-label { letter-spacing: .11em; }
+    .front-pill { background: rgba(185,138,69,.12); border-color: rgba(226,193,138,.28); color: var(--gold-bright); }
+    .timer-display { font-size: clamp(42px, 6vw, 54px); letter-spacing: .07em; color: #f5ead8; }
+    .progress-track { height: 6px; background: rgba(255,255,255,.08); }
+    .progress-fill { background: linear-gradient(90deg,#7d765f,#d5b57e); }
+    .site-footer { background: rgba(10,13,13,.8); border-top-color: rgba(226,193,138,.14); }
+
+    /* Morning altar: the visual and emotional front door of the app. */
+    .altar-hero {
+      grid-column: 1 / -1; position: relative; isolation: isolate; overflow: hidden;
+      display: grid; grid-template-columns: minmax(0,1.35fr) minmax(190px,.65fr) minmax(190px,.62fr);
+      align-items: center; gap: 28px; min-height: 300px;
+      padding: clamp(25px,4vw,48px); margin-bottom: 1px;
+      border: 1px solid rgba(226,193,138,.25); border-radius: 15px;
+      background:
+        linear-gradient(105deg, rgba(17,22,20,.98) 0%, rgba(19,24,21,.95) 52%, rgba(31,30,23,.90) 100%);
+      box-shadow: 0 24px 60px rgba(0,0,0,.28), inset 0 1px rgba(255,255,255,.035);
+    }
+    .altar-hero::before {
+      content: ""; position: absolute; inset: 0; z-index: -1; opacity: .5;
+      background: repeating-linear-gradient(115deg, transparent 0 42px, rgba(226,193,138,.025) 43px, transparent 44px 86px);
+      mask-image: linear-gradient(90deg, transparent, black 35%, black);
+    }
+    .altar-hero-copy { max-width: 650px; }
+    .altar-kicker { display:flex; align-items:center; gap:10px; color:var(--gold-bright); font:700 10px var(--font-mono); letter-spacing:.2em; }
+    .altar-kicker-line { width:25px; height:1px; background:rgba(226,193,138,.65); }
+    .altar-hero h2 { margin:18px 0 13px; font-size:clamp(29px,4vw,48px); line-height:1.12; font-weight:500; color:#f2eee4; }
+    .altar-hero h2 em { color:#dfbd83; font-weight:400; }
+    .altar-hero-copy > p { max-width:570px; margin:0; color:#b9bcb2; font-size:14px; line-height:1.8; }
+    .altar-hero-actions { display:flex; align-items:center; flex-wrap:wrap; gap:18px; margin-top:23px; }
+    .altar-hero-actions .btn-gold { padding:12px 18px; min-height:48px; }
+    .altar-quiet-note { color:#999d92; font:10px var(--font-mono); letter-spacing:.15em; }
+    .altar-quiet-note b { color:var(--gold-bright); padding:0 4px; }
+    .altar-hero-mark { min-height:205px; display:flex; flex-direction:column; align-items:center; justify-content:center; position:relative; }
+    .altar-sunrise {
+      position:absolute; width:180px; height:180px; border-radius:50%;
+      background: radial-gradient(circle, rgba(226,193,138,.22), rgba(185,138,69,.08) 42%, transparent 70%);
+      filter:blur(3px);
+    }
+    .altar-cross { position:relative; width:64px; height:130px; filter:drop-shadow(0 0 18px rgba(226,193,138,.2)); }
+    .altar-cross::before { content:""; position:absolute; left:28px; top:0; width:8px; height:130px; border-radius:2px; background:linear-gradient(90deg,#927044,#f0d6a6,#9a7545); }
+    .altar-cross::after { content:""; position:absolute; left:4px; top:36px; width:56px; height:8px; border-radius:2px; background:linear-gradient(180deg,#f0d6a6,#9a7545); }
+    .altar-cross span { position:absolute; bottom:-8px; left:-20px; width:104px; height:34px; border-top:1px solid rgba(226,193,138,.42); border-radius:50%; transform:rotate(-8deg); }
+    .altar-cross i { position:absolute; bottom:-17px; left:-33px; width:130px; height:38px; border-top:1px solid rgba(226,193,138,.18); border-radius:50%; transform:rotate(8deg); }
+    .altar-mark-caption { margin-top:14px; text-align:center; color:#9d9c8e; font:9px/1.8 var(--font-mono); letter-spacing:.13em; }
+    .altar-mark-caption strong { color:var(--gold-bright); font-weight:600; }
+    .altar-rule { display:flex; flex-direction:column; gap:15px; padding:18px 0 18px 22px; border-left:1px solid rgba(226,193,138,.24); }
+    .altar-rule-label { margin-bottom:2px; color:#d9bd8e; font:700 9px var(--font-mono); letter-spacing:.15em; }
+    .altar-rule > div { display:flex; align-items:flex-start; gap:12px; color:#e9e5d9; font:13px var(--font-sans); }
+    .altar-rule > div > b { color:var(--gold-bright); font:11px var(--font-mono); padding-top:2px; }
+    .altar-rule small { display:block; margin-top:2px; color:#92988e; font-size:11px; }
+
+    @media (max-width: 1050px) {
+      .altar-hero { grid-template-columns:minmax(0,1fr) minmax(160px,.55fr); }
+      .altar-rule { grid-column:1/-1; display:grid; grid-template-columns:repeat(3,1fr); padding:15px 0 0; border-left:0; border-top:1px solid rgba(226,193,138,.2); }
+      .altar-rule-label { grid-column:1/-1; }
+    }
+    @media (max-width: 760px) {
+      .container { padding-left:14px; padding-right:14px; }
+      .site-header { padding:10px 0; }
+      .header-inner { align-items:flex-start; }
+      .brand-title { font-size:15px; }
+      .brand-badge { font-size:8px; }
+      .brand-sub { max-width:230px; font-size:10px; }
+      .emblem-box { width:43px; height:43px; }
+      .header-actions { width:100%; justify-content:space-between; }
+      .clock-chip { flex:1; justify-content:center; }
+      .header-actions > .btn-sm { flex:0 0 auto; }
+      .tab-bar {
+        display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:5px;
+        top: 112px; margin-left:-14px; margin-right:-14px; padding:8px 10px;
+        border-radius:0 0 10px 10px;
+      }
+      .tab-btn { white-space:normal; padding:8px 3px; min-height:48px; font-size:10px; line-height:1.2; }
+      main.container { padding-top:12px !important; }
+      .altar-hero { grid-template-columns:1fr; gap:12px; padding:25px 21px; }
+      .altar-hero h2 { font-size:32px; }
+      .altar-hero-mark { display:none; }
+      .altar-rule { grid-template-columns:1fr; gap:10px; margin-top:7px; }
+      .altar-rule-label { grid-column:auto; }
+      .card, .card-gold { padding:17px; }
+      .watch-layout, .wall-layout { gap:13px; }
+      .timer-display { font-size:43px; }
+      .grid-3 { gap:9px; }
+    }
+    @media (max-width: 420px) {
+      .header-actions .btn-sm { padding:7px 8px; font-size:10px; }
+      .clock-chip { padding:5px 8px; gap:6px; }
+      .brand-title-row { gap:5px; }
+      .brand-badge { max-width:130px; }
+      .altar-hero h2 { font-size:29px; }
+      .altar-hero-actions { gap:12px; }
+      .altar-quiet-note { font-size:9px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+    }
+
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to the morning watch</a>
+
+  <!-- =====================================================================
+       NON-BLOCKING TOAST & CRASH SHIELD (NO alert() OR confirm())
+       ===================================================================== -->
+  <div id="toast-box" class="toast-box hidden" role="status" aria-live="polite">
+    <span class="pulse-dot active"></span>
+    <span id="toast-text">Ready.</span>
+  </div>
+
+  <div id="guard-banner" class="guard-banner hidden" role="alert">
+    <div class="small">
+      <strong class="font-mono" style="color: var(--gold-bright);">GUARDRAIL CONTAINED FAULT:</strong>
+      <span id="guard-detail">A non-fatal error was caught safely.</span>
+    </div>
+    <div style="display:flex; gap:8px;">
+      <button class="btn-sm btn-gold" onclick="restoreFromSnapshot()">Restore Snapshot</button>
+      <button class="btn-sm btn-ghost" onclick="hideGuardBanner()">Dismiss</button>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       SPOUSE-CONSIDERATE GENTLE WAKE-UP MODAL
+       ===================================================================== -->
+  <div id="wake-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="wake-modal-title">
+    <div class="card-gold modal-panel" style="text-align:center;">
+      <span class="eyebrow">&#9788; GENTLE WATCH SWELL &bull; SPOUSE-CONSIDERATE</span>
+
+      <div class="emblem-box wake-glow" style="width:84px; height:84px; margin:16px auto;">
+        <!-- Emblem SVG (Cross + Thorny Wedding Ring Crown + Flowing Cape) -->
+        <svg viewBox="0 0 120 120" width="68" height="68" aria-hidden="true">
+          <defs>
+            <linearGradient id="wakeCape" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#cf2e2e" />
+              <stop offset="100%" stop-color="#6b1414" />
+            </linearGradient>
+            <linearGradient id="wakeBrass" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#f2c15a" />
+              <stop offset="100%" stop-color="#966516" />
+            </linearGradient>
+          </defs>
+          <path d="M60 44 L22 52 L14 100 L44 91 L60 108 L76 91 L106 100 L98 52 Z" fill="url(#wakeCape)" stroke="#f87171" stroke-width="1.5" opacity="0.92" />
+          <rect x="54" y="14" width="12" height="92" rx="3" fill="url(#wakeBrass)" />
+          <rect x="28" y="38" width="64" height="11" rx="3" fill="url(#wakeBrass)" />
+          <circle cx="60" cy="43.5" r="16" fill="#090b10" stroke="#f2c15a" stroke-width="3.2" />
+          <circle cx="60" cy="43.5" r="11.5" fill="none" stroke="#f5f1e8" stroke-width="1.2" stroke-dasharray="2 2" />
+          <path d="M60 24 L62 28 L58 28 Z M60 63 L62 59 L58 59 Z M41 43.5 L45 41.5 L45 45.5 Z M79 43.5 L75 41.5 L75 45.5 Z M46.5 30 L50.5 31.5 L48 34 Z M73.5 30 L69.5 31.5 L72 34 Z M46.5 57 L50.5 55.5 L48 53 Z M73.5 57 L69.5 55.5 L72 53 Z" fill="#f2c15a" />
+        </svg>
+      </div>
+
+      <div id="wake-clock" class="font-mono" style="font-size:38px; font-weight:700;">04:30:00 AM</div>
+      <h2 id="wake-modal-title" class="font-display" style="margin:6px 0 4px; font-size:24px;">ARMOR &amp; ALTAR</h2>
+      <div class="xs font-mono" style="color:var(--gold-bright);">
+        A Brotherhood for Desperate Dads &bull; DESPERATE DAD DEVOTIONALS AND DEVELOPMENT
+      </div>
+      <p class="muted small" style="max-width:460px; margin:10px auto 16px;">
+        Soft 25-second dawn swell so you wake quietly without startling a sleeping spouse. Step up to the watch, hand over the steering wheel, and guard the peace of the house.
+      </p>
+
+      <div class="inset-box" style="text-align:left; margin-bottom:18px;">
+        <div class="eyebrow" style="font-size:10px; margin-bottom:4px;">Loaded Devotional Lesson</div>
+        <div id="wake-lesson-label" class="small" style="font-weight:700;">Surrender</div>
+      </div>
+
+      <div class="grid-2" style="gap:10px;">
+        <button class="btn-gold" style="padding:13px 16px;" onclick="acknowledgeWakeModal()">
+          I'm Up &mdash; Start Watch &amp; Voice
+        </button>
+        <button class="btn-ghost" style="padding:13px 16px;" onclick="snoozeWake5m()">
+          5-Min Gentle Snooze (<span id="wake-snooze-count">0</span>)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       ALARM SETTINGS MODAL
+       ===================================================================== -->
+  <div id="alarm-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="alarm-modal-title">
+    <div class="card-gold modal-panel">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; border-bottom:1px solid var(--border-subtle); padding-bottom:12px; margin-bottom:16px;">
+        <div>
+          <span class="eyebrow">Spouse-Considerate Wake Swell</span>
+          <h3 id="alarm-modal-title" class="font-display" style="margin:4px 0 0; font-size:20px;">Wake Alarm &amp; Schedule</h3>
+        </div>
+        <button class="btn-sm btn-ghost" onclick="closeAlarmModal()" aria-label="Close Alarm Settings">&times;</button>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:14px;">
+        <div class="inset-box" style="display:flex; justify-content:space-between; align-items:center; gap:12px;">
+          <div>
+            <div class="small" style="font-weight:700;">Enable Watch Wake Alarm</div>
+            <div class="xs muted">Gentle visual screen + gradual 25-second singing-bowl/harmonic fade-in</div>
+          </div>
+          <input id="cfg-alarm-enabled" type="checkbox" style="width:20px; height:20px; accent-color:#d49a36;" />
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <label class="field-label" for="cfg-alarm-time">Wake Time</label>
+            <input id="cfg-alarm-time" type="time" value="04:30" />
+          </div>
+          <div>
+            <label class="field-label" for="cfg-alarm-recurrence">Recurrence</label>
+            <select id="cfg-alarm-recurrence">
+              <option value="Daily">Daily</option>
+              <option value="Weekdays">Weekdays (Mon–Fri)</option>
+              <option value="Sun-Fri">Sun–Fri</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="inset-box" style="display:flex; flex-direction:column; gap:10px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <label class="field-label" for="cfg-alarm-vol" style="margin:0; color:var(--gold-bright);">
+              Max Volume Cap: <span id="cfg-alarm-vol-val">35%</span> (25s Fade-In)
+            </label>
+            <button type="button" class="btn-sm" style="color:var(--gold-bright); border-color:var(--border-gold);" onclick="previewGentleTone()">
+              &#9835; Preview Gentle Tone
+            </button>
+          </div>
+          <input id="cfg-alarm-vol" type="range" min="10" max="100" step="5" value="35" oninput="document.getElementById('cfg-alarm-vol-val').textContent = this.value + '%'" style="width:100%; accent-color:#d49a36;" />
+          <div class="xs muted">
+            Starts near silence and ramps gently over 25 seconds using soft sine/harmonic overtones so it collects you without jarring a light-sleeping spouse.
+          </div>
+
+          <label style="display:flex; align-items:center; gap:10px; padding-top:8px; border-top:1px solid var(--border-subtle); cursor:pointer;">
+            <input id="cfg-alarm-silent" type="checkbox" style="width:16px; height:16px; accent-color:#d49a36;" />
+            <span class="small" style="font-weight:600;">Visual Pulse / Silent Mode (No Audio Output)</span>
+          </label>
+        </div>
+
+        <div style="display:flex; justify-content:flex-end; gap:8px; padding-top:6px;">
+          <button class="btn-ghost" onclick="closeAlarmModal()">Cancel</button>
+          <button class="btn-gold" onclick="saveAlarmModal()">Save Alarm Settings</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       DEVICE SHORTCUT & WEB APP MANIFEST HUB MODAL
+       ===================================================================== -->
+  <div id="shortcut-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="shortcut-modal-title">
+    <div class="card-gold modal-panel">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; border-bottom:1px solid var(--border-subtle); padding-bottom:12px; margin-bottom:16px;">
+        <div>
+          <span class="eyebrow">Home Screen &bull; Desktop &bull; Web App Manifest</span>
+          <h3 id="shortcut-modal-title" class="font-display" style="margin:4px 0 0; font-size:20px;">Shortcut &amp; Install Guide</h3>
+        </div>
+        <button class="btn-sm btn-ghost" onclick="closeShortcutModal()" aria-label="Close Shortcut Guide">&times;</button>
+      </div>
+
+      <div class="inset-box" style="margin-bottom:14px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
+        <div style="max-width:440px;">
+          <div class="eyebrow" style="font-size:10px;">Detected Device</div>
+          <div id="device-detect-title" class="small" style="font-weight:700; margin-top:2px;">Detecting...</div>
+          <p id="device-detect-steps" class="xs muted" style="margin:4px 0 0;"></p>
+        </div>
+        <button class="btn-gold btn-sm" onclick="downloadWebManifest()">&#8681; manifest.json</button>
+      </div>
+
+      <div class="grid-2" style="gap:12px; margin-bottom:16px;">
+        <div class="inset-box">
+          <div class="small" style="font-weight:700; color:var(--gold-bright);">iPhone &amp; iPad (Safari)</div>
+          <p class="xs muted" style="margin:4px 0 0;">
+            Over an <code>https://</code> link, tap <strong>Share</strong> &rarr; <strong>Add to Home Screen</strong>. Local <code>file://</code> pages in iOS Safari use per-file storage, so hosting on GitHub Pages or Netlify makes Home Screen pinning rock-solid.
+          </p>
+        </div>
+        <div class="inset-box">
+          <div class="small" style="font-weight:700; color:var(--gold-bright);">Mac (Chrome, Edge &amp; Safari)</div>
+          <p class="xs muted" style="margin:4px 0 0;">
+            In Chrome/Edge: menu &rarr; <strong>Cast, save, and share</strong> &rarr; <strong>Create shortcut…</strong> (or <strong>Install page as app</strong>). In Safari: <strong>File</strong> &rarr; <strong>Add to Dock</strong>.
+          </p>
+        </div>
+        <div class="inset-box">
+          <div class="small" style="font-weight:700; color:var(--gold-bright);">Windows (Chrome &amp; Edge)</div>
+          <p class="xs muted" style="margin:4px 0 0;">
+            Click the three-dot menu &rarr; <strong>Cast, save, and share</strong> (or <strong>Apps</strong>) &rarr; <strong>Create shortcut…</strong> or <strong>Install this site as an app</strong> to pin to Desktop, Start, or Taskbar.
+          </p>
+        </div>
+        <div class="inset-box">
+          <div class="small" style="font-weight:700; color:var(--gold-bright);">Android (Chrome)</div>
+          <p class="xs muted" style="margin:4px 0 0;">
+            Tap the three-dot menu &rarr; <strong>Add to Home screen</strong> or <strong>Install app</strong>. Use JSON Packs to carry progress between devices or folders.
+          </p>
+        </div>
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; border-top:1px solid var(--border-subtle); padding-top:12px;">
+        <span class="xs muted">100% offline-ready single file. No Gemini connection or external server required.</span>
+        <button class="btn-sm" style="color:var(--gold-bright); border-color:var(--border-gold);" onclick="downloadStandaloneApp()">
+          &#8681; Download Standalone HTML
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       TOP HEADER: EMBLEM, BRAND OWNERSHIP, ALARM & DOWNLOAD CONTROLS
+       ===================================================================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-lockup">
+        <div class="emblem-box">
+          <!-- Emblem SVG: Cross + Thorny Wedding Ring Crown + Flowing Cape -->
+          <svg id="aa-emblem" viewBox="0 0 120 120" width="40" height="40" role="img" aria-label="Armor and Altar Emblem: Cross, Thorny Wedding Ring Crown, and Flowing Cape">
+            <defs>
+              <linearGradient id="hdrCape" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#cf2e2e" />
+                <stop offset="100%" stop-color="#6b1414" />
+              </linearGradient>
+              <linearGradient id="hdrBrass" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#f2c15a" />
+                <stop offset="100%" stop-color="#966516" />
+              </linearGradient>
+            </defs>
+            <path d="M60 44 L22 52 L14 100 L44 91 L60 108 L76 91 L106 100 L98 52 Z" fill="url(#hdrCape)" stroke="#f87171" stroke-width="1.4" opacity="0.92" />
+            <rect x="54" y="14" width="12" height="92" rx="3" fill="url(#hdrBrass)" />
+            <rect x="28" y="38" width="64" height="11" rx="3" fill="url(#hdrBrass)" />
+            <circle cx="60" cy="43.5" r="16" fill="#090b10" stroke="#f2c15a" stroke-width="3.2" />
+            <circle cx="60" cy="43.5" r="11.5" fill="none" stroke="#f5f1e8" stroke-width="1.2" stroke-dasharray="2 2" />
+            <path d="M60 24 L62 28 L58 28 Z M60 63 L62 59 L58 59 Z M41 43.5 L45 41.5 L45 45.5 Z M79 43.5 L75 41.5 L75 45.5 Z M46.5 30 L50.5 31.5 L48 34 Z M73.5 30 L69.5 31.5 L72 34 Z M46.5 57 L50.5 55.5 L48 53 Z M73.5 57 L69.5 55.5 L72 53 Z" fill="#f2c15a" />
+          </svg>
+        </div>
+
+        <div>
+          <div class="brand-title-row">
+            <h1 class="font-display brand-title">ARMOR &amp; ALTAR</h1>
+            <span class="brand-badge">A Brotherhood for Desperate Dads</span>
+          </div>
+          <p class="brand-sub">
+            A quiet place for men to build faith, character, and steady leadership
+          </p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="clock-chip">
+          <div>
+            <div id="live-clock" class="font-mono small" style="font-weight:700; color:var(--gold-bright);">--:--:-- AM</div>
+            <div id="next-watch-label" class="font-mono xs muted">Watch: --h --m</div>
+          </div>
+          <div class="clock-divider"></div>
+          <button class="btn-sm btn-ghost" style="border:none; background:transparent; padding:2px 4px; min-height:auto; text-align:left;" onclick="openAlarmModal()">
+            <div>
+              <div class="font-mono xs" style="color:var(--text-muted);">
+                ALARM <span id="alarm-on-badge" style="color:var(--emerald); font-weight:700;">ON</span>
+              </div>
+              <div id="alarm-summary-text" class="font-mono xs" style="color:var(--text-main); font-weight:600;">04:30 AM &bull; 35%</div>
+            </div>
+          </button>
+        </div>
+
+        <button class="btn-sm btn-ghost" onclick="openShortcutModal()">&#10138; Shortcut</button>
+        <button class="btn-sm btn-gold" onclick="downloadStandaloneApp()">&#8681; Download HTML</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       NAVIGATION TABS
+       ===================================================================== -->
+  <div class="container">
+    <nav class="tab-bar" aria-label="Main Sections">
+      <button id="tab-watch" class="tab-btn active" onclick="switchTab('watch')">
+        Morning Watch
+      </button>
+      <button id="tab-forge" class="tab-btn" onclick="switchTab('forge')">
+        The Forge &amp; Your Walk
+      </button>
+      <button id="tab-wall" class="tab-btn" onclick="switchTab('wall')">
+        Brotherhood
+      </button>
+      <button id="tab-armor" class="tab-btn" onclick="switchTab('armor')">
+        Daily Armor
+      </button>
+    </nav>
+  </div>
+
+  <!-- =====================================================================
+       MAIN CONTENT PANELS
+       ===================================================================== -->
+  <main id="main-content" class="container" style="padding-top:20px;">
+
+    <!-- -------------------------------------------------------------------
+         TAB 1: WATCH STUDY, BROTHER VOICE NARRATION & ALLOTTED PRAYER
+         ------------------------------------------------------------------- -->
+    <section id="panel-watch" class="watch-layout" aria-label="Morning Watch">
+      <section class="altar-hero" aria-labelledby="altar-welcome-title">
+        <div class="altar-hero-copy">
+          <div class="altar-kicker"><span class="altar-kicker-line"></span> THE MORNING WATCH <span class="altar-kicker-line"></span></div>
+          <h2 id="altar-welcome-title" class="font-display">Before you carry the day,<br><em>be still before the King.</em></h2>
+          <p>A quiet place for men to meet with God, strengthen their walk, and prepare to serve well. No performance. No pretending. Just honest time at the altar.</p>
+          <div class="altar-hero-actions">
+            <button class="btn-gold" onclick="document.getElementById('prayer-clock').scrollIntoView({behavior:'smooth',block:'center'}); document.getElementById('prayer-toggle-btn').focus();">Begin the Watch <span aria-hidden="true">&#8594;</span></button>
+            <span class="altar-quiet-note">PAUSE <b>·</b> PRAY <b>·</b> PREPARE</span>
+          </div>
+        </div>
+        <div class="altar-hero-mark" aria-hidden="true">
+          <div class="altar-sunrise"></div>
+          <div class="altar-cross"><span></span><i></i></div>
+          <div class="altar-mark-caption">ARMOR FOR THE DAY<br><strong>ALTAR BEFORE ACTION</strong></div>
+        </div>
+        <div class="altar-rule">
+          <span class="altar-rule-label">A SIMPLE MORNING RULE</span>
+          <div><b>01</b><span>Be still.<small>Quiet the noise.</small></span></div>
+          <div><b>02</b><span>Be honest.<small>Bring the real you.</small></span></div>
+          <div><b>03</b><span>Be ready.<small>Walk it out today.</small></span></div>
+        </div>
+      </section>
+      <!-- Left Column: Lesson & Brother Voice Guide -->
+      <div class="card">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+          <span id="watch-front-pill" class="front-pill">Lesson 01 &bull; Surrender</span>
+          <span id="watch-meta-label" class="xs font-mono muted">60m Watch &bull; Universal</span>
+        </div>
+
+        <h2 id="watch-lesson-title" class="font-display" style="margin:0 0 14px; font-size:24px;">
+          Surrender: Laying Down the Steering Wheel
+        </h2>
+
+        <!-- Brother Voice Bar -->
+        <div class="card-gold" style="padding:14px; margin-bottom:18px;">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <div id="voice-dot" class="pulse-dot"></div>
+              <div>
+                <div class="eyebrow" style="font-size:10px;">Brother Voice Guide (Tough &bull; Stern &bull; Loving &bull; Dryly Funny)</div>
+                <div id="voice-status-text" class="xs muted">Ready to lead this study aloud</div>
+              </div>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:6px;">
+              <select id="voice-select" aria-label="Select Voice" style="width:auto; max-width:170px; padding:6px 8px; font-size:11.5px;">
+                <option value="">Auto Male / System Voice</option>
+              </select>
+              <select id="voice-rate" aria-label="Speaking Rate" style="width:auto; padding:6px 8px; font-size:11.5px;" class="font-mono">
+                <option value="0.86">0.86x</option>
+                <option value="0.95" selected>0.95x</option>
+                <option value="1.05">1.05x</option>
+              </select>
+              <select id="voice-pitch" aria-label="Voice Pitch" style="width:auto; padding:6px 8px; font-size:11.5px;" class="font-mono">
+                <option value="0.78" selected>Deep (0.78)</option>
+                <option value="0.90">Firm (0.90)</option>
+                <option value="1.00">Std (1.00)</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button id="voice-play-btn" class="btn-gold btn-sm" onclick="startBrotherNarration(0)">&#9654; Speak Lesson</button>
+            <button class="btn-ghost btn-sm" onclick="pauseBrotherNarration()">&#10074;&#10074; Pause</button>
+            <button class="btn-ghost btn-sm" style="color:var(--gold-bright);" onclick="nextBrotherChunk()">Next Block &raquo;</button>
+            <button class="btn-ghost btn-sm" onclick="stopBrotherNarration()">Stop</button>
+          </div>
+        </div>
+
+        <!-- 4 Structured Devotional Blocks -->
+        <div id="sec-block-0" class="study-section">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <span class="eyebrow" style="font-size:10px;">I. Scripture &amp; Cross-References</span>
+            <button class="btn-sm btn-ghost" onclick="startBrotherNarration(0)">&#128266; Read</button>
+          </div>
+          <div id="lesson-scripture-ref" class="small" style="font-weight:700; margin-bottom:4px;"></div>
+          <p id="lesson-scripture-quote" class="small" style="font-style:italic; margin:0 0 6px;"></p>
+          <div id="lesson-cross-refs" class="xs font-mono muted"></div>
+        </div>
+
+        <div id="sec-block-1" class="study-section">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <span class="eyebrow" style="font-size:10px;">II. Brother-to-Brother Devotional</span>
+            <button class="btn-sm btn-ghost" onclick="startBrotherNarration(1)">&#128266; Read</button>
+          </div>
+          <div id="lesson-body-container" class="small" style="color:#d6dde8;"></div>
+        </div>
+
+        <div id="sec-block-2" class="study-section">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <span class="eyebrow" style="font-size:10px;">III. Daily Obedience Steps</span>
+            <button class="btn-sm btn-ghost" onclick="startBrotherNarration(2)">&#128266; Read</button>
+          </div>
+          <div id="lesson-steps-container" class="small"></div>
+        </div>
+
+        <div id="sec-block-3" class="study-section" style="margin-bottom:16px; border-color:var(--border-gold);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <span class="eyebrow" style="font-size:10px;">IV. Watchman Declaration</span>
+            <button class="btn-sm btn-ghost" onclick="startBrotherNarration(3)">&#128266; Read</button>
+          </div>
+          <p id="lesson-declaration-text" class="small" style="font-style:italic; margin:0;"></p>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; padding-top:12px; border-top:1px solid var(--border-subtle);">
+          <button class="btn-ghost btn-sm" onclick="cycleLesson(-1)">&larr; Prev Lesson</button>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn-sm" style="color:var(--gold-bright); border-color:var(--border-gold);" onclick="forgeContinuationFromCurrent()">
+              &#10010; Forge Next Part
+            </button>
+            <button class="btn-sm btn-gold" onclick="switchTab('forge')">Battle Fronts &amp; Forge &rarr;</button>
+          </div>
+          <button class="btn-ghost btn-sm" onclick="cycleLesson(1)">Next Lesson &rarr;</button>
+        </div>
+      </div>
+
+      <!-- Right Column: Multi-Phase Study & Allotted Prayer Timer + Private Note -->
+      <div style="display:flex; flex-direction:column; gap:18px;">
+        <div class="card-gold">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+            <span class="eyebrow">Study &amp; Allotted Prayer Timer</span>
+            <span id="watch-length-badge" class="xs font-mono muted">60m Watch</span>
+          </div>
+
+          <h3 id="prayer-phase-title" class="font-display" style="margin:0; font-size:19px;">1. Surrender &amp; Confession</h3>
+          <div id="prayer-phase-sub" class="xs font-mono" style="color:var(--gold-bright); margin-top:2px;">Block 1 of 4</div>
+
+          <div class="inset-box" style="margin-top:12px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+              <span class="xs font-mono muted">ALLOTTED PRAYER GUIDE</span>
+              <button class="btn-sm btn-ghost" style="padding:3px 8px; min-height:24px; font-size:10.5px;" onclick="speakCurrentPrayerBlock()">&#128266; Speak</button>
+            </div>
+            <p id="prayer-phase-prompt" class="small" style="font-style:italic; margin:0;"></p>
+          </div>
+
+          <div class="inset-box" style="margin-top:12px; text-align:center;">
+            <div id="prayer-clock" class="timer-display">15:00</div>
+            <div class="xs font-mono muted">
+              WATCH PROGRESS: <span id="prayer-pct-label" style="color:var(--gold-bright); font-weight:700;">0%</span>
+            </div>
+            <div class="progress-track">
+              <div id="prayer-pct-bar" class="progress-fill"></div>
+            </div>
+          </div>
+
+          <div class="grid-2" style="gap:8px; margin-top:12px;">
+            <button id="prayer-toggle-btn" class="btn-gold" onclick="togglePrayerClock()">Start Watch Timer</button>
+            <button class="btn-ghost" onclick="advancePrayerPhase()">Next Block &rarr;</button>
+          </div>
+
+          <div id="prayer-blocks-list" style="margin-top:12px; display:flex; flex-direction:column; gap:6px;"></div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <span class="eyebrow">Private Altar Log</span>
+            <span class="xs font-mono muted">Local Only &bull; Never Shared</span>
+          </div>
+          <textarea id="private-note-input" rows="3" placeholder="Write a private prayer, confession, or battle log kept strictly on this device..."></textarea>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px;">
+            <button class="btn-gold btn-sm" onclick="savePrivateNote()">Save Private Note</button>
+            <button class="btn-ghost btn-sm" onclick="switchTab('armor')">View Archive &rarr;</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------------------
+         TAB 2: BATTLE FRONTS, SUNDAY 3:00 AM WEEKLY FORGE & PROFILE
+         ------------------------------------------------------------------- -->
+    <section id="panel-forge" class="hidden" style="display:flex; flex-direction:column; gap:20px;">
+
+      <!-- Sunday 3:00 AM Weekly Auto-Forge + Custom Prompt & Series Engine -->
+      <div class="card-gold">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:12px; border-bottom:1px solid var(--border-subtle); padding-bottom:14px; margin-bottom:16px;">
+          <div style="max-width:740px;">
+            <span class="eyebrow">&#9874; Sunday 3:00 AM Weekly Auto-Forge &amp; Local Lesson Engine</span>
+            <h2 class="font-display" style="margin:4px 0 6px; font-size:22px;">Battle Fronts, Custom Prompts &amp; Series Chaining</h2>
+            <p class="small muted" style="margin:0;">
+              Schedules weekly lesson generation for <strong>Sunday at 3:00 AM</strong> (automatically catching up if opened after a missed window), plus on-demand custom prompts and multi-part series chaining stored locally.
+            </p>
+          </div>
+          <div class="inset-box" style="text-align:right; min-width:165px;">
+            <div class="xs font-mono muted">SUNDAY 3:00 AM FORGE</div>
+            <div id="weekly-forge-status" class="small font-mono" style="color:var(--gold-bright); font-weight:700; margin-top:2px;">Scheduled</div>
+            <div id="weekly-last-run" class="xs font-mono muted" style="margin-top:2px;">Last: --</div>
+          </div>
+        </div>
+
+        <!-- Clean Battle Front Selector (Up to 3) -->
+        <div style="margin-bottom:16px;">
+          <label class="field-label">Select Up to 3 Battle Fronts</label>
+          <div id="battle-fronts-grid" class="grid-3"></div>
+        </div>
+
+        <!-- Custom Topic Prompt & Depth -->
+        <div class="grid-2" style="margin-bottom:16px;">
+          <div>
+            <label class="field-label" for="forge-custom-prompt">Custom Topic / Battle Prompt (Optional)</label>
+            <input id="forge-custom-prompt" type="text" placeholder="e.g., quiet peace under pressure, guarding eyes, leading kids..." />
+          </div>
+          <div>
+            <label class="field-label" for="forge-depth-select">Study Depth &amp; Duration</label>
+            <select id="forge-depth-select">
+              <option value="Standard (45m)">Standard Devotional (45m)</option>
+              <option value="Deep (60m)" selected>Deep Devotional Study (60m)</option>
+              <option value="Extended (90m)">Extended Deep Study (90m)</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+          <button class="btn-gold" onclick="forgeCustomLesson()">&#9889; Forge Lesson Now</button>
+          <button class="btn-sm" style="color:var(--gold-bright); border-color:var(--border-gold);" onclick="runWeeklySundayForge(true)">
+            &#8635; Forge This Week's Lessons Now
+          </button>
+          <button class="btn-ghost btn-sm" onclick="forgeContinuationFromCurrent()">
+            &#10010; Forge Next Part of Active Lesson
+          </button>
+        </div>
+      </div>
+
+      <!-- Universal Framing + Optional Private Personalization -->
+      <div class="card">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; border-bottom:1px solid var(--border-subtle); padding-bottom:12px; margin-bottom:16px;">
+          <div>
+            <span class="eyebrow">Universal Men's Framing &bull; Optional Private Personalization</span>
+            <h3 class="font-display" style="margin:4px 0 0; font-size:19px;">Walk Profile &amp; Optional Household Details</h3>
+            <p class="xs muted" style="margin:3px 0 0;">
+              Starts universal for any Christian man. Optional family/household details stay local in your browser and are stripped from shared packs.
+            </p>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn-ghost btn-sm" onclick="resetProfileToUniversal()">Reset to Universal</button>
+            <button class="btn-gold btn-sm" onclick="saveProfileSettings()">Save Profile</button>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div>
+            <label class="field-label" for="p-name">Display Name (Optional)</label>
+            <input id="p-name" type="text" placeholder="Brother" />
+          </div>
+          <div>
+            <label class="field-label" for="p-stage">Life Stage</label>
+            <select id="p-stage">
+              <option value="Christian Man">Christian Man (Universal)</option>
+              <option value="Husband & Father">Husband &amp; Father</option>
+              <option value="Husband">Husband</option>
+              <option value="Father">Father</option>
+              <option value="Single Man">Single Man</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="p-duration">Watch Duration</label>
+            <select id="p-duration">
+              <option value="30">30 Minutes</option>
+              <option value="45">45 Minutes</option>
+              <option value="60" selected>60 Minutes</option>
+              <option value="90">90 Minutes</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="p-spouse">Spouse / Marriage Note (Private)</label>
+            <input id="p-spouse" type="text" placeholder="Optional private household note" />
+          </div>
+          <div>
+            <label class="field-label" for="p-kids">Children / Household Note (Private)</label>
+            <input id="p-kids" type="text" placeholder="Optional private household note" />
+          </div>
+          <div>
+            <label class="field-label" for="p-focus">Current Battle Focus (Private)</label>
+            <input id="p-focus" type="text" placeholder="Optional private season/focus" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Lesson Library -->
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+          <h3 class="font-display" style="margin:0; font-size:19px;">Local Devotional Library</h3>
+          <span id="library-count-badge" class="xs font-mono" style="color:var(--gold-bright);">6 Lessons</span>
+        </div>
+        <div id="lesson-library-grid" class="grid-3"></div>
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------------------
+         TAB 3: BROTHERHOOD WALL & SHAREABLE JSON PACK SYNC
+         ------------------------------------------------------------------- -->
+    <section id="panel-wall" class="hidden wall-layout">
+      <div class="card">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; border-bottom:1px solid var(--border-subtle); padding-bottom:12px; margin-bottom:14px;">
+          <div>
+            <span class="eyebrow">Brotherhood Wall</span>
+            <h2 class="font-display" style="margin:3px 0 0; font-size:21px;">Praise Reports, Encouragements &amp; Prayers</h2>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:6px;">
+            <button id="filter-All" class="btn-sm btn-gold" onclick="setWallFilter('All')">All</button>
+            <button id="filter-Praise Report" class="btn-sm btn-ghost" onclick="setWallFilter('Praise Report')">Praise Reports</button>
+            <button id="filter-Encouragement" class="btn-sm btn-ghost" onclick="setWallFilter('Encouragement')">Encouragements</button>
+            <button id="filter-Prayer Request" class="btn-sm btn-ghost" onclick="setWallFilter('Prayer Request')">Prayer Requests</button>
+          </div>
+        </div>
+
+        <div class="inset-box" style="margin-bottom:14px;">
+          <div class="grid-3" style="gap:8px; margin-bottom:8px;">
+            <input id="wall-author-input" type="text" placeholder="Brother handle (optional)" />
+            <select id="wall-cat-select">
+              <option value="Praise Report">Praise Report</option>
+              <option value="Encouragement">Encouragement</option>
+              <option value="Prayer Request">Prayer Request</option>
+            </select>
+            <button class="btn-gold" onclick="postWallEntry()">Post to Wall</button>
+          </div>
+          <textarea id="wall-body-input" rows="2" placeholder="Share a praise report, a word to strengthen another brother, or a prayer request..."></textarea>
+        </div>
+
+        <div id="wall-feed-list" class="feed-scroll"></div>
+      </div>
+
+      <div class="card-gold">
+        <span class="eyebrow">Shareable Pack &amp; Relay Sync</span>
+        <h3 class="font-display" style="margin:4px 0 8px; font-size:19px;">Connect Shared Copies</h3>
+        <p class="xs muted" style="margin:0 0 14px;">
+          Export a JSON Pack, copy a Relay Sync Code, or share the standalone HTML file with brothers. Private notes and optional family fields are automatically excluded.
+        </p>
+
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <button class="btn-gold" onclick="copyRelaySyncCode()">&#128203; Copy Brotherhood Relay Code</button>
+          <button class="btn-ghost" style="color:var(--gold-bright); border-color:var(--border-gold);" onclick="exportJsonPack()">&#8681; Export Brotherhood Pack (.json)</button>
+          <label class="btn btn-ghost" style="width:100%;">
+            &#8679; Import Brotherhood Pack (.json)
+            <input type="file" accept=".json,application/json" onchange="importJsonPackFile(event)" class="hidden" />
+          </label>
+        </div>
+
+        <div style="margin-top:14px; padding-top:12px; border-top:1px solid var(--border-subtle);">
+          <label class="field-label" for="relay-paste-input">Paste Brother's Relay Sync Code</label>
+          <textarea id="relay-paste-input" rows="2" placeholder="Paste AA-PACK:... code to merge posts & forged lessons..."></textarea>
+          <button class="btn-ghost btn-sm" style="width:100%; margin-top:8px; color:var(--gold-bright);" onclick="applyRelaySyncCode()">
+            Merge Relay Sync Code
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------------------
+         TAB 4: DAILY ARMOR, PRIVATE ARCHIVE & SNAPSHOT RECOVERY
+         ------------------------------------------------------------------- -->
+    <section id="panel-armor" class="hidden grid-2">
+      <div class="card-gold">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+          <span class="eyebrow">Daily Covenant Armor</span>
+          <span id="armor-date-str" class="xs font-mono muted"></span>
+        </div>
+        <h2 class="font-display" style="margin:0 0 12px; font-size:20px;">Daily Watch Anchors</h2>
+
+        <div class="inset-box" style="display:flex; align-items:center; gap:14px; margin-bottom:14px;">
+          <div id="armor-streak-num" class="font-mono" style="font-size:36px; font-weight:700; color:var(--gold-bright);">0</div>
+          <div>
+            <div class="small" style="font-weight:700;">Day Watch Streak</div>
+            <div class="xs muted">3 of 5 daily anchors completes a watch day</div>
+          </div>
+        </div>
+
+        <div id="armor-checklist-box" style="display:flex; flex-direction:column; gap:8px; margin-bottom:14px;"></div>
+
+        <div class="xs font-mono muted" style="margin-bottom:6px;">7-DAY WATCH HISTORY</div>
+        <div id="armor-week-box" style="display:grid; grid-template-columns:repeat(7, minmax(0, 1fr)); gap:6px; text-align:center;"></div>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:18px;">
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <h3 class="font-display" style="margin:0; font-size:18px;">Private Altar Notes</h3>
+            <span class="front-pill" style="font-size:10px;">Local Only</span>
+          </div>
+          <div id="private-notes-list" class="feed-scroll" style="max-height:240px;"></div>
+        </div>
+
+        <div class="card">
+          <span class="eyebrow">Crash-Proof Storage &amp; Recovery</span>
+          <h3 class="font-display" style="margin:4px 0 6px; font-size:18px;">Snapshot Backup &amp; Schema v6</h3>
+          <p class="xs muted" style="margin:0 0 12px;">
+            Every save writes a backup snapshot in <code>localStorage</code> with schema validation and global runtime error containment.
+          </p>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button class="btn-ghost btn-sm" onclick="restoreFromSnapshot()">&#8635; Restore Snapshot</button>
+            <button class="btn-crimson btn-sm" onclick="resetLocalDefaults()">Reset Local Storage</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       FOOTER
+       ===================================================================== -->
+  <footer class="site-footer">
+    <div class="container" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+      <div>
+        <strong class="font-display" style="color:var(--text-main);">ARMOR &amp; ALTAR</strong> &mdash; A Brotherhood for Desperate Dads &bull; <strong>DESPERATE DAD DEVOTIONALS AND DEVELOPMENT</strong>
+      </div>
+      <div class="font-mono xs">A quiet place to return to the altar</div>
+    </div>
+  </footer>
+
+  <script>
+    /* =====================================================================
+       1. CRASH GUARDRAILS & SAFE STORAGE
+       ===================================================================== */
+    const SCHEMA_VERSION = 6;
+    const STORAGE_KEY = 'aa_desperate_dad_v6';
+    const SNAPSHOT_KEY = 'aa_desperate_dad_snap_v6';
+
+    function showGuardBanner(msg) {
+      try {
+        document.getElementById('guard-detail').textContent = msg || 'A non-fatal error was contained.';
+        document.getElementById('guard-banner').classList.remove('hidden');
+      } catch (_) {}
+    }
+
+    function hideGuardBanner() {
+      try {
+        document.getElementById('guard-banner').classList.add('hidden');
+      } catch (_) {}
+    }
+
+    window.addEventListener('error', function (e) {
+      showGuardBanner(e && e.message ? e.message : 'Contained runtime error.');
+    });
+
+    window.addEventListener('unhandledrejection', function (e) {
+      const reason = e && e.reason && e.reason.message ? e.reason.message : String((e && e.reason) || 'Contained promise rejection');
+      showGuardBanner(reason);
+    });
+
+    function showToast(message) {
+      try {
+        const box = document.getElementById('toast-box');
+        document.getElementById('toast-text').textContent = message;
+        box.classList.remove('hidden');
+        clearTimeout(window.__aaToastTimer);
+        window.__aaToastTimer = setTimeout(() => box.classList.add('hidden'), 3600);
+      } catch (_) {}
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function todayIsoKey() {
+      return new Date().toISOString().slice(0, 10);
+    }
+
+    function sundayWeekKey(dateObj = new Date()) {
+      const d = new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate());
+      const day = d.getDay(); // 0 = Sunday
+      d.setDate(d.getDate() - day);
+      const yearStart = new Date(d.getFullYear(), 0, 1);
+      const weekNum = Math.ceil((((d - yearStart) / 86400000) + yearStart.getDay() + 1) / 7);
+      return `${d.getFullYear()}-W${String(weekNum).padStart(2, '0')}`;
+    }
+
+    /* =====================================================================
+       2. CLEAN BATTLE FRONTS, VOICE ENGINE & INITIAL DEVOTIONAL LESSONS
+       ===================================================================== */
+    const BATTLE_FRONTS = [
+      {
+        id: 'surrender',
+        name: 'Surrender',
+        tagline: 'Handing the steering wheel back to Jesus Christ.',
+        scriptureRef: 'Proverbs 3:5–6 • Matthew 11:28–30',
+        scriptureQuote: '“Trust in the Lord with all your heart and lean not on your own understanding; in all your ways submit to him, and he will make your paths straight.”',
+        crossRefs: 'Cross-References: Psalm 37:5 • 1 Peter 5:6–7 • Galatians 2:20',
+        paragraphs: [
+          'Brother, let’s be honest: trying to white-knuckle every outcome in your life, marriage, or schedule with clenched teeth is exhausting—and half the time you aren’t even holding the wheel, you’re just gripping the dashboard. Surrender isn’t weakness; it’s stepping out of the way so the King of Kings can actually drive.',
+          'You don’t get brownie points from Heaven for running on fumes and snapping at noon. Bring your real weight to the altar, drop the illusion that you can force people’s hearts on demand, and walk steady in obedience today.'
+        ],
+        steps: [
+          'Name one outcome you cannot force today and lay it explicitly before Jesus in prayer.',
+          'Keep your tone calm and unhurried when plans shift unexpectedly.'
+        ],
+        declaration: 'Today belongs to Jesus Christ. I lay down anxious control, walk in steady obedience, and trust God with the outcome.'
+      },
+      {
+        id: 'the-flesh',
+        name: 'The Flesh',
+        tagline: 'Fasting from self, lust, escapism, and quick relief.',
+        scriptureRef: 'Galatians 5:16–17, 24 • 1 Corinthians 9:24–27',
+        scriptureQuote: '“So I say, walk by the Spirit, and you will not gratify the desires of the flesh... Those who belong to Christ Jesus have crucified the flesh with its passions and desires.”',
+        crossRefs: 'Cross-References: Romans 13:14 • Job 31:1 • 1 Peter 2:11',
+        paragraphs: [
+          'Your flesh wants a shortcut every time stress, fatigue, or disappointment shows up. A quick hit, a wandering look, a numbing scroll—it promises relief and bills you later with shame and fog.',
+          'Nobody wins spiritual warfare by negotiating with temptation at midnight. You train in the quiet morning watch, starve the old appetite by feeding on Christ first, and hold the line like a man who knows what he’s fighting for.'
+        ],
+        steps: [
+          'Set a firm boundary over your eyes, screens, and quiet moments before temptation gains steam.',
+          'When pressure or restlessness hits today, take three slow breaths and turn to Scripture before reaching for a numbing habit.'
+        ],
+        declaration: 'By the Spirit of God, I fast from self and crucify fleshly impulses. Christ is my strength and steady anchor today.'
+      },
+      {
+        id: 'the-ledger',
+        name: 'The Ledger',
+        tagline: 'Dropping scorekeeping, resentment, and martyr posture.',
+        scriptureRef: '1 Corinthians 13:4–7 • Colossians 3:12–14',
+        scriptureQuote: '“Love is patient, love is kind. It does not envy, it does not boast, it is not proud. It does not dishonor others, it is not self-seeking, it is not easily angered, it keeps no record of wrongs.”',
+        crossRefs: 'Cross-References: Ephesians 4:31–32 • Matthew 6:14–15 • Philippians 2:3–5',
+        paragraphs: [
+          'Keep a mental tally of every favor, every early morning, and every unreturned effort if you want—just know you’re hiring yourself to be the unpaid accountant of your own misery. Scorekeeping turns real love into a bitter balance sheet.',
+          'Being a great Christian man doesn’t mean playing the sulking martyr waiting for a receipt. Serve with clean hands, set healthy boundaries without cruelty, and leave the ledger at the cross.'
+        ],
+        steps: [
+          'Tear up one mental tally or score you’ve been keeping this week and refuse to weaponize it.',
+          'Respond to friction today with firm grace rather than coldness or keeping score.'
+        ],
+        declaration: 'I refuse to live by a bitter ledger. I walk in grace, truth, and steady peace anchored in Christ.'
+      },
+      {
+        id: 'the-home',
+        name: 'The Home',
+        tagline: 'Sheltering peace at home and leading kids with integrity.',
+        scriptureRef: 'Ephesians 5:25–28 • Proverbs 20:7 • 1 Corinthians 16:13–14',
+        scriptureQuote: '“Be on your guard; stand firm in the faith; be courageous; be strong. Do everything in love.”',
+        crossRefs: 'Cross-References: 1 Peter 3:7 • Deuteronomy 6:6–7 • Joshua 24:15',
+        paragraphs: [
+          'Your children aren’t just listening to your sermons—they’re watching how you handle stress, fatigue, and hard days when nobody’s clapping. A steady, unshaken father is one of the greatest gifts you can leave your kids.',
+          'Bringing peace to your home doesn’t mean becoming a doormat or faking a plastic smile. It means leading with courage, tenderness, and self-control so your household isn’t ruled by your worst mood.'
+        ],
+        steps: [
+          'Bring calm, unhurried presence to your household and children today.',
+          'Speak a word of genuine encouragement or blessing without demanding anything back.'
+        ],
+        declaration: 'I stand firm in faith, act with courage, and guard the peace and integrity of my home in love.'
+      },
+      {
+        id: 'the-mind',
+        name: 'The Mind',
+        tagline: 'Sharpening focus, capturing thoughts, and building grit.',
+        scriptureRef: '2 Timothy 1:7 • 2 Corinthians 10:3–5 • Philippians 4:8',
+        scriptureQuote: '“For the Spirit God gave us does not make us timid, but gives us power, love and self-discipline.”',
+        crossRefs: 'Cross-References: Romans 12:2 • Isaiah 26:3 • Proverbs 4:23',
+        paragraphs: [
+          'A scattered mind loses ground before the fight even starts. If you let every anxious thought, worst-case scenario, and distraction run wild, you’ll burn half your energy fighting ghosts.',
+          'God gave you power, love, and a sound mind. Taking thoughts captive isn’t a passive slogan—it’s deliberate mental training: lock onto what is true, honorable, and pure, and stay locked on the mission.'
+        ],
+        steps: [
+          'Identify the top mental distraction or anxious loop today and take it captive in prayer.',
+          'Protect one focused block of distraction-free work and clear execution.'
+        ],
+        declaration: 'God has given me power, love, and a sound mind. I take every thought captive to Christ and stay focused on His calling.'
+      },
+      {
+        id: 'the-watch',
+        name: 'The Watch',
+        tagline: 'Standing guard in spiritual warfare and faithful stewardship.',
+        scriptureRef: 'Ephesians 6:10–18 • 1 Peter 5:8–9 • Galatians 6:9',
+        scriptureQuote: '“Finally, be strong in the Lord and in his mighty power. Put on the full armor of God, so that you can take your stand against the devil’s schemes.”',
+        crossRefs: 'Cross-References: 2 Timothy 4:5 • 1 Thessalonians 5:6 • Colossians 3:23',
+        paragraphs: [
+          'Spiritual warfare isn’t a movie trailer—it’s real vigilance over your heart, integrity, faith, and household. Most men don’t fall off a cliff in one dramatic second; they drift off watch one unguarded hour at a time.',
+          'Put on the full armor of God deliberately. Stay sober-minded, stay loyal to Christ, and don’t grow weary in doing good—even when the harvest isn’t visible yet.'
+        ],
+        steps: [
+          'Put on each piece of the armor of God in prayer before stepping into today’s demands.',
+          'Stay faithful on your post and refuse to quit doing good out of weariness.'
+        ],
+        declaration: 'I stand strong in the Lord’s mighty power, clothed in His armor, faithful on the watch today.'
+      }
+    ];
+
+    function buildCoreLessons() {
+      return BATTLE_FRONTS.map((bf, idx) => ({
+        id: `core-${bf.id}`,
+        number: `Lesson ${String(idx + 1).padStart(2, '0')}`,
+        front: bf.name,
+        seriesPart: 1,
+        depth: 'Deep (60m)',
+        meta: '60m Watch • Universal',
+        title: `${bf.name}: ${bf.tagline}`,
+        scriptureRef: bf.scriptureRef,
+        scriptureQuote: bf.scriptureQuote,
+        crossRefs: bf.crossRefs,
+        paragraphs: bf.paragraphs,
+        steps: bf.steps,
+        declaration: bf.declaration
+      }));
+    }
+
+    const ARMOR_ITEMS = [
+      { id: 'watch', title: 'Stood the Morning Watch', desc: 'Spent time in Scripture and prayer before daily pressure built.' },
+      { id: 'flesh', title: 'Fasted From Self & Guarded Eyes', desc: 'Chose self-control and purity over fleshly impulses.' },
+      { id: 'ledger', title: 'Kept Off the Ledger', desc: 'Refused scorekeeping, bitterness, and martyr resentment.' },
+      { id: 'home', title: 'Brought Steady Peace Home', desc: 'Led with integrity, patience, and honorable presence.' },
+      { id: 'mind', title: 'Guarded Mind & Focus', desc: 'Captured stray thoughts and executed faithful stewardship.' }
+    ];
+
+    /* =====================================================================
+       3. STATE, SCHEMA v6, PRIVACY ISOLATION & SNAPSHOTS
+       ===================================================================== */
+    function getDefaultState() {
+      return {
+        schemaVersion: SCHEMA_VERSION,
+        activeTab: 'watch',
+        activeLessonIndex: 0,
+        selectedFrontIds: ['surrender', 'the-flesh', 'the-home'],
+        customLessons: [],
+        weeklyForge: {
+          enabled: true,
+          dayOfWeek: 0, // Sunday
+          hour: 3,
+          minute: 0,
+          lastGeneratedWeekKey: null,
+          lastGeneratedAt: null
+        },
+        profile: {
+          name: 'Brother',
+          stage: 'Christian Man',
+          durationMinutes: 60,
+          spouseNote: '',
+          kidsNote: '',
+          focusNote: ''
+        },
+        alarm: {
+          enabled: true,
+          time: '04:30',
+          recurrence: 'Daily',
+          maxVolume: 35,
+          silentVisualOnly: false,
+          lastTriggeredDate: null,
+          snoozeUntil: null,
+          snoozeCount: 0
+        },
+        prayerPhaseIndex: 0,
+        armorByDate: {},
+        privateNotes: [],
+        wallFilter: 'All',
+        wallPosts: [
+          {
+            id: 'seed-1',
+            author: 'Watchman',
+            category: 'Praise Report',
+            dateLabel: 'Today',
+            prayedCount: 4,
+            body: 'Handed a heavy decision to Jesus this morning instead of forcing it. Peace came back into the house.'
+          },
+          {
+            id: 'seed-2',
+            author: 'Brother on Watch',
+            category: 'Encouragement',
+            dateLabel: 'Today',
+            prayedCount: 6,
+            body: 'Drop the ledger today, brothers. Stay sharp, guard your eyes, and let Christ be your strength.'
+          },
+          {
+            id: 'seed-3',
+            author: 'Covenant Brother',
+            category: 'Prayer Request',
+            dateLabel: 'Today',
+            prayedCount: 5,
+            body: 'Standing in prayer for mental focus, patience at home, and strength to finish the week strong.'
+          }
+        ]
+      };
+    }
+
+    let state = getDefaultState();
+
+    function sanitizeState(raw) {
+      const def = getDefaultState();
+      if (!raw || typeof raw !== 'object') return def;
+
+      const safeFronts = Array.isArray(raw.selectedFrontIds)
+        ? raw.selectedFrontIds.filter((id) => BATTLE_FRONTS.some((f) => f.id === id)).slice(0, 3)
+        : def.selectedFrontIds;
+
+      const safeCustom = Array.isArray(raw.customLessons)
+        ? raw.customLessons.filter((l) => l && typeof l.title === 'string' && Array.isArray(l.paragraphs) && l.paragraphs.length)
+        : [];
+
+      const totalLessons = BATTLE_FRONTS.length + safeCustom.length;
+      const safeIdx = typeof raw.activeLessonIndex === 'number' && raw.activeLessonIndex >= 0 && raw.activeLessonIndex < totalLessons
+        ? raw.activeLessonIndex
+        : 0;
+
+      const volNum = Number(raw.alarm?.maxVolume);
+      const durNum = Number(raw.profile?.durationMinutes);
+
+      return {
+        schemaVersion: SCHEMA_VERSION,
+        activeTab: ['watch', 'forge', 'wall', 'armor'].includes(raw.activeTab) ? raw.activeTab : 'watch',
+        activeLessonIndex: safeIdx,
+        selectedFrontIds: safeFronts.length ? safeFronts : def.selectedFrontIds,
+        customLessons: safeCustom,
+        weeklyForge: {
+          enabled: typeof raw.weeklyForge?.enabled === 'boolean' ? raw.weeklyForge.enabled : true,
+          dayOfWeek: 0,
+          hour: 3,
+          minute: 0,
+          lastGeneratedWeekKey: typeof raw.weeklyForge?.lastGeneratedWeekKey === 'string' ? raw.weeklyForge.lastGeneratedWeekKey : null,
+          lastGeneratedAt: typeof raw.weeklyForge?.lastGeneratedAt === 'string' ? raw.weeklyForge.lastGeneratedAt : null
+        },
+        profile: {
+          name: typeof raw.profile?.name === 'string' && raw.profile.name.trim() ? raw.profile.name.trim().slice(0, 60) : 'Brother',
+          stage: typeof raw.profile?.stage === 'string' ? raw.profile.stage.slice(0, 50) : 'Christian Man',
+          durationMinutes: [30, 45, 60, 90].includes(durNum) ? durNum : 60,
+          spouseNote: typeof raw.profile?.spouseNote === 'string' ? raw.profile.spouseNote.slice(0, 120) : '',
+          kidsNote: typeof raw.profile?.kidsNote === 'string' ? raw.profile.kidsNote.slice(0, 120) : '',
+          focusNote: typeof raw.profile?.focusNote === 'string' ? raw.profile.focusNote.slice(0, 120) : ''
+        },
+        alarm: {
+          enabled: typeof raw.alarm?.enabled === 'boolean' ? raw.alarm.enabled : true,
+          time: typeof raw.alarm?.time === 'string' && /^\d{2}:\d{2}$/.test(raw.alarm.time) ? raw.alarm.time : '04:30',
+          recurrence: ['Daily', 'Weekdays', 'Sun-Fri'].includes(raw.alarm?.recurrence) ? raw.alarm.recurrence : 'Daily',
+          maxVolume: !isNaN(volNum) && volNum >= 10 && volNum <= 100 ? volNum : 35,
+          silentVisualOnly: typeof raw.alarm?.silentVisualOnly === 'boolean' ? raw.alarm.silentVisualOnly : false,
+          lastTriggeredDate: typeof raw.alarm?.lastTriggeredDate === 'string' ? raw.alarm.lastTriggeredDate : null,
+          snoozeUntil: typeof raw.alarm?.snoozeUntil === 'number' ? raw.alarm.snoozeUntil : null,
+          snoozeCount: typeof raw.alarm?.snoozeCount === 'number' && raw.alarm.snoozeCount >= 0 ? raw.alarm.snoozeCount : 0
+        },
+        prayerPhaseIndex: typeof raw.prayerPhaseIndex === 'number' && raw.prayerPhaseIndex >= 0 && raw.prayerPhaseIndex < 4 ? raw.prayerPhaseIndex : 0,
+        armorByDate: raw.armorByDate && typeof raw.armorByDate === 'object' ? raw.armorByDate : {},
+        privateNotes: Array.isArray(raw.privateNotes) ? raw.privateNotes.slice(0, 80) : [],
+        wallFilter: ['All', 'Praise Report', 'Encouragement', 'Prayer Request'].includes(raw.wallFilter) ? raw.wallFilter : 'All',
+        wallPosts: Array.isArray(raw.wallPosts) && raw.wallPosts.length
+          ? raw.wallPosts.filter((p) => p && typeof p.body === 'string').slice(0, 120)
+          : def.wallPosts
+      };
+    }
+
+    function saveState(writeSnapshot = true) {
+      try {
+        const json = JSON.stringify(state);
+        localStorage.setItem(STORAGE_KEY, json);
+        if (writeSnapshot) {
+          localStorage.setItem(SNAPSHOT_KEY, json);
+        }
+      } catch (_) {}
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        state = raw ? sanitizeState(JSON.parse(raw)) : getDefaultState();
+        saveState(true);
+      } catch (_) {
+        restoreFromSnapshot(true);
+      }
+    }
+
+    function restoreFromSnapshot(silent = false) {
+      try {
+        const snap = localStorage.getItem(SNAPSHOT_KEY);
+        state = snap ? sanitizeState(JSON.parse(snap)) : getDefaultState();
+        saveState(false);
+        renderAll();
+        hideGuardBanner();
+        if (!silent) showToast('Restored from safe snapshot.');
+      } catch (_) {
+        state = getDefaultState();
+        renderAll();
+      }
+    }
+
+    function resetLocalDefaults() {
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+        localStorage.removeItem(SNAPSHOT_KEY);
+      } catch (_) {}
+      stopBrotherNarration();
+      state = getDefaultState();
+      saveState(true);
+      renderAll();
+      showToast('Reset to clean universal defaults.');
+    }
+
+    function getAllLessons() {
+      return [...buildCoreLessons(), ...state.customLessons];
+    }
+
+    /* =====================================================================
+       4. SPOUSE-CONSIDERATE GENTLE WAKE ALARM (25s FADE-IN, 35% DEFAULT)
+       ===================================================================== */
+    let audioCtx = null;
+    let wakeSwellingTimer = null;
+    let wakeModalShown = false;
+    let wakeStartedAt = 0;
+
+    function playSoftHarmonicChime(gainPeak) {
+      try {
+        if (state.alarm.silentVisualOnly) return;
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const now = audioCtx.currentTime;
+        // Warm, low-harshness singing-bowl / bell harmonic triad (C3, G3, C4)
+        const freqs = [130.81, 196.0, 261.63];
+        freqs.forEach((f, i) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(f, now + i * 0.45);
+
+          const notePeak = Math.max(0.003, gainPeak * (i === 2 ? 0.28 : 0.72));
+          gain.gain.setValueAtTime(0.0001, now + i * 0.45);
+          gain.gain.exponentialRampToValueAtTime(notePeak, now + i * 0.45 + 1.4);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.45 + 4.8);
+
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + i * 0.45);
+          osc.stop(now + i * 0.45 + 5.0);
+        });
+      } catch (_) {}
+    }
+
+    function previewGentleTone() {
+      const pct = Number(document.getElementById('cfg-alarm-vol').value) || 35;
+      playSoftHarmonicChime((pct / 100) * 0.14);
+      showToast(`Gentle wake swell preview at ${pct}% max cap.`);
+    }
+
+    function openWakeModal(isTest = false) {
+      if (wakeModalShown) return;
+      wakeModalShown = true;
+      wakeStartedAt = Date.now();
+
+      const lessons = getAllLessons();
+      const current = lessons[state.activeLessonIndex] || lessons[0];
+      document.getElementById('wake-lesson-label').textContent = `${current.number} • ${current.front} — ${current.title}`;
+      document.getElementById('wake-snooze-count').textContent = state.alarm.snoozeCount;
+      document.getElementById('wake-modal').classList.remove('hidden');
+
+      const capGain = (state.alarm.maxVolume / 100) * 0.16;
+      // 25-second gradual fade-in starting soft at 12% of cap
+      playSoftHarmonicChime(capGain * 0.12);
+
+      wakeSwellingTimer = setInterval(() => {
+        if (!wakeModalShown) return;
+        const elapsedSec = (Date.now() - wakeStartedAt) / 1000;
+        const ramp = Math.min(1, 0.12 + (elapsedSec / 25) * 0.88);
+        playSoftHarmonicChime(capGain * ramp);
+      }, 5000);
+
+      if (!isTest) {
+        state.alarm.lastTriggeredDate = todayIsoKey();
+        saveState();
+      }
+    }
+
+    function closeWakeModal() {
+      wakeModalShown = false;
+      clearInterval(wakeSwellingTimer);
+      document.getElementById('wake-modal').classList.add('hidden');
+    }
+
+    function acknowledgeWakeModal() {
+      closeWakeModal();
+      state.alarm.snoozeUntil = null;
+      const tKey = todayIsoKey();
+      if (!state.armorByDate[tKey]) state.armorByDate[tKey] = {};
+      state.armorByDate[tKey].watch = true;
+      saveState();
+
+      renderArmorTab();
+      switchTab('watch');
+      if (!prayerRunning) togglePrayerClock();
+      startBrotherNarration(0);
+      showToast('Watch started. Timer and Brother voice active.');
+    }
+
+    function snoozeWake5m() {
+      closeWakeModal();
+      state.alarm.snoozeCount += 1;
+      state.alarm.snoozeUntil = Date.now() + 5 * 60 * 1000;
+      saveState();
+      showToast('5-minute gentle snooze set.');
+    }
+
+    function openAlarmModal() {
+      document.getElementById('cfg-alarm-enabled').checked = state.alarm.enabled;
+      document.getElementById('cfg-alarm-time').value = state.alarm.time;
+      document.getElementById('cfg-alarm-recurrence').value = state.alarm.recurrence;
+      document.getElementById('cfg-alarm-vol').value = state.alarm.maxVolume;
+      document.getElementById('cfg-alarm-vol-val').textContent = `${state.alarm.maxVolume}%`;
+      document.getElementById('cfg-alarm-silent').checked = state.alarm.silentVisualOnly;
+      document.getElementById('alarm-modal').classList.remove('hidden');
+    }
+
+    function closeAlarmModal() {
+      document.getElementById('alarm-modal').classList.add('hidden');
+    }
+
+    function saveAlarmModal() {
+      state.alarm.enabled = document.getElementById('cfg-alarm-enabled').checked;
+      const tVal = document.getElementById('cfg-alarm-time').value;
+      state.alarm.time = /^\d{2}:\d{2}$/.test(tVal) ? tVal : '04:30';
+      state.alarm.recurrence = document.getElementById('cfg-alarm-recurrence').value;
+      state.alarm.maxVolume = Number(document.getElementById('cfg-alarm-vol').value) || 35;
+      state.alarm.silentVisualOnly = document.getElementById('cfg-alarm-silent').checked;
+      state.alarm.lastTriggeredDate = null;
+      saveState();
+      renderAlarmHeader();
+      closeAlarmModal();
+      showToast(`Wake alarm saved for ${format12h(state.alarm.time)}.`);
+    }
+
+    function format12h(hhmm) {
+      const [hRaw, mRaw] = String(hhmm || '04:30').split(':');
+      let h = parseInt(hRaw, 10);
+      const m = mRaw || '00';
+      const ap = h >= 12 ? 'PM' : 'AM';
+      h = h % 12 || 12;
+      return `${String(h).padStart(2, '0')}:${m} ${ap}`;
+    }
+
+    function renderAlarmHeader() {
+      const badge = document.getElementById('alarm-on-badge');
+      const summary = document.getElementById('alarm-summary-text');
+      badge.textContent = state.alarm.enabled ? 'ON' : 'OFF';
+      badge.style.color = state.alarm.enabled ? 'var(--emerald)' : 'var(--text-muted)';
+      const modeText = state.alarm.silentVisualOnly ? 'Silent' : `${state.alarm.maxVolume}% Swell`;
+      summary.textContent = `${format12h(state.alarm.time)} • ${modeText}`;
+    }
+
+    /* =====================================================================
+       5. SUNDAY 3:00 AM WEEKLY AUTO-FORGE & LOCAL LESSON ENGINE
+       ===================================================================== */
+    function isSundayAtOrAfter3AM(now = new Date()) {
+      return now.getDay() === 0 && (now.getHours() > 3 || (now.getHours() === 3 && now.getMinutes() >= 0));
+    }
+
+    function generateLessonFromFronts(frontIds, customPrompt = '', depth = 'Deep (60m)', seriesPart = 1, seriesBaseTitle = '') {
+      const chosen = frontIds
+        .map((id) => BATTLE_FRONTS.find((f) => f.id === id))
+        .filter(Boolean);
+      const primary = chosen[0] || BATTLE_FRONTS[0];
+      const secondary = chosen[1] || null;
+
+      const nextNum = getAllLessons().length + 1;
+      const numStr = `Lesson ${String(nextNum).padStart(2, '0')}`;
+      const partSuffix = seriesPart > 1 ? ` — Part ${seriesPart}` : '';
+
+      let title;
+      if (seriesBaseTitle) {
+        title = `${seriesBaseTitle}${partSuffix}`;
+      } else if (customPrompt) {
+        title = `${primary.name}: ${customPrompt}${partSuffix}`;
+      } else {
+        title = `${primary.name}: ${primary.tagline}${partSuffix}`;
+      }
+
+      const paragraphs = [
+        ...primary.paragraphs,
+        secondary
+          ? `Second Front (${secondary.name}): ${secondary.paragraphs[0]}`
+          : null,
+        customPrompt
+          ? `Focused Prompt ("${customPrompt}"): Don’t treat "${customPrompt}" as background noise. Bring it straight into the light of Scripture, own your part without false guilt or excuses, and take one concrete step in obedience today.`
+          : null,
+        seriesPart > 1
+          ? `Series Continuation (Part ${seriesPart}): You’re still in the trench on this front because real growth takes repetition, not a one-time emotional high. Stay steady, stay honest, and keep your eyes on Christ.`
+          : null
+      ].filter(Boolean);
+
+      const steps = [
+        ...primary.steps,
+        ...(secondary ? [secondary.steps[0]] : []),
+        customPrompt ? `Apply "${customPrompt}" during today’s allotted prayer blocks.` : 'Finish your allotted prayer blocks before stepping into daily rush.'
+      ];
+
+      return {
+        id: `lesson-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        number: numStr,
+        front: chosen.map((c) => c.name).join(' + '),
+        seriesPart,
+        seriesBaseTitle: seriesBaseTitle || (customPrompt ? `${primary.name}: ${customPrompt}` : primary.name),
+        depth,
+        meta: `${depth} • Front: ${chosen.map((c) => c.name).join(' + ')}`,
+        title,
+        scriptureRef: secondary ? `${primary.scriptureRef} • ${secondary.scriptureRef}` : primary.scriptureRef,
+        scriptureQuote: primary.scriptureQuote,
+        crossRefs: primary.crossRefs,
+        paragraphs,
+        steps,
+        declaration: primary.declaration
+      };
+    }
+
+    function runWeeklySundayForge(manualTrigger = false) {
+      try {
+        const now = new Date();
+        const wkKey = sundayWeekKey(now);
+
+        if (!manualTrigger) {
+          if (!state.weeklyForge.enabled) return;
+          if (state.weeklyForge.lastGeneratedWeekKey === wkKey) return;
+          // Run if it's Sunday >= 3:00 AM or if a prior Sunday week was missed
+          const currentWeekNum = parseInt(wkKey.split('-W')[1], 10);
+          const lastWeekNum = state.weeklyForge.lastGeneratedWeekKey
+            ? parseInt(state.weeklyForge.lastGeneratedWeekKey.split('-W')[1], 10)
+            : 0;
+          const missedPriorWeek = state.weeklyForge.lastGeneratedWeekKey && currentWeekNum > lastWeekNum;
+          if (!isSundayAtOrAfter3AM(now) && !missedPriorWeek) return;
+        }
+
+        // Generate 3 weekly Battle Front lessons (Surrender, The Flesh, The Home or selected fronts)
+        const weeklyFronts = state.selectedFrontIds.length ? state.selectedFrontIds : ['surrender', 'the-flesh', 'the-home'];
+        const batch = [0, 1, 2].map((i) => {
+          const fId = weeklyFronts[i % weeklyFronts.length];
+          return generateLessonFromFronts([fId], `Weekly Watch (${wkKey})`, 'Deep (60m)', 1, '');
+        });
+
+        state.customLessons.push(...batch);
+        state.weeklyForge.lastGeneratedWeekKey = wkKey;
+        state.weeklyForge.lastGeneratedAt = now.toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+        state.activeLessonIndex = getAllLessons().length - batch.length;
+        saveState(true);
+        renderAll();
+        showToast(manualTrigger ? `Forged 3 lessons for ${wkKey}.` : `Sunday 3:00 AM auto-forge ran for ${wkKey}.`);
+      } catch (_) {}
+    }
+
+    function renderWeeklyForgeStatus() {
+      const wkKey = sundayWeekKey(new Date());
+      document.getElementById('weekly-forge-status').textContent = `Sun 03:00 • ${wkKey}`;
+      document.getElementById('weekly-last-run').textContent = state.weeklyForge.lastGeneratedAt
+        ? `Last: ${state.weeklyForge.lastGeneratedAt}`
+        : 'Ready for next Sun 03:00';
+    }
+
+    function renderBattleFrontsGrid() {
+      document.getElementById('battle-fronts-grid').innerHTML = BATTLE_FRONTS.map((bf) => {
+        const isSel = state.selectedFrontIds.includes(bf.id);
+        return `
+          <button type="button" class="avenue-btn ${isSel ? 'selected' : ''}" onclick="toggleBattleFront('${bf.id}')">
+            <div>
+              <div class="small" style="font-weight:700;">${escapeHtml(bf.name)}</div>
+              <div class="xs muted" style="font-weight:400; margin-top:2px;">${escapeHtml(bf.tagline)}</div>
+            </div>
+            <span class="font-mono xs" style="color:${isSel ? 'var(--gold-bright)' : 'var(--text-muted)'};">${isSel ? 'ON' : 'OFF'}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function toggleBattleFront(id) {
+      if (state.selectedFrontIds.includes(id)) {
+        if (state.selectedFrontIds.length === 1) {
+          showToast('Keep at least one Battle Front selected.');
+          return;
+        }
+        state.selectedFrontIds = state.selectedFrontIds.filter((x) => x !== id);
+      } else {
+        if (state.selectedFrontIds.length >= 3) {
+          showToast('Select up to 3 Battle Fronts at once.');
+          return;
+        }
+        state.selectedFrontIds.push(id);
+      }
+      saveState(false);
+      renderBattleFrontsGrid();
+    }
+
+    function forgeCustomLesson() {
+      const prompt = document.getElementById('forge-custom-prompt').value.trim();
+      const depth = document.getElementById('forge-depth-select').value;
+      const lesson = generateLessonFromFronts(state.selectedFrontIds, prompt, depth, 1, '');
+      state.customLessons.push(lesson);
+      state.activeLessonIndex = getAllLessons().length - 1;
+      document.getElementById('forge-custom-prompt').value = '';
+      saveState(true);
+      renderWatchTab();
+      renderForgeTab();
+      switchTab('watch');
+      showToast(`Forged ${lesson.number}: ${lesson.front}.`);
+    }
+
+    function forgeContinuationFromCurrent() {
+      const lessons = getAllLessons();
+      const current = lessons[state.activeLessonIndex] || lessons[0];
+      const matchedFront = BATTLE_FRONTS.find((f) => f.name === (current.front || '').split('+')[0].trim());
+      const frontId = matchedFront ? matchedFront.id : state.selectedFrontIds[0] || 'surrender';
+      const nextPart = (current.seriesPart || 1) + 1;
+      const baseTitle = current.seriesBaseTitle || current.title.replace(/\s*—\s*Part\s*\d+$/i, '');
+
+      const nextLesson = generateLessonFromFronts([frontId], '', current.depth || 'Deep (60m)', nextPart, baseTitle);
+      state.customLessons.push(nextLesson);
+      state.activeLessonIndex = getAllLessons().length - 1;
+      saveState(true);
+      renderWatchTab();
+      renderForgeTab();
+      switchTab('watch');
+      showToast(`Forged Part ${nextPart} in series.`);
+    }
+
+    /* =====================================================================
+       6. PROFILE PERSONALIZATION (UNIVERSAL DEFAULT + LOCAL FAMILY FIELDS)
+       ===================================================================== */
+    function syncProfileInputs() {
+      document.getElementById('p-name').value = state.profile.name === 'Brother' ? '' : state.profile.name;
+      document.getElementById('p-stage').value = state.profile.stage;
+      document.getElementById('p-duration').value = String(state.profile.durationMinutes);
+      document.getElementById('p-spouse').value = state.profile.spouseNote;
+      document.getElementById('p-kids').value = state.profile.kidsNote;
+      document.getElementById('p-focus').value = state.profile.focusNote;
+    }
+
+    function saveProfileSettings() {
+      state.profile = {
+        name: document.getElementById('p-name').value.trim() || 'Brother',
+        stage: document.getElementById('p-stage').value,
+        durationMinutes: Number(document.getElementById('p-duration').value) || 60,
+        spouseNote: document.getElementById('p-spouse').value.trim(),
+        kidsNote: document.getElementById('p-kids').value.trim(),
+        focusNote: document.getElementById('p-focus').value.trim()
+      };
+      saveState(true);
+      syncProfileInputs();
+      renderPrayerTimer(true);
+      showToast('Profile saved locally.');
+    }
+
+    function resetProfileToUniversal() {
+      state.profile = {
+        name: 'Brother',
+        stage: 'Christian Man',
+        durationMinutes: 60,
+        spouseNote: '',
+        kidsNote: '',
+        focusNote: ''
+      };
+      saveState(true);
+      syncProfileInputs();
+      renderPrayerTimer(true);
+      showToast('Reset profile to universal defaults.');
+    }
+
+    /* =====================================================================
+       7. WATCH LESSON RENDERING, LIBRARY & BROTHER SPEECH SYNTHESIS
+       ===================================================================== */
+    function renderWatchTab() {
+      const lessons = getAllLessons();
+      if (state.activeLessonIndex >= lessons.length) state.activeLessonIndex = 0;
+      const lesson = lessons[state.activeLessonIndex];
+
+      document.getElementById('watch-front-pill').textContent = `${lesson.number} • ${lesson.front}`;
+      document.getElementById('watch-meta-label').textContent = lesson.meta || `${state.profile.durationMinutes}m Watch`;
+      document.getElementById('watch-lesson-title').textContent = lesson.title;
+      document.getElementById('lesson-scripture-ref').textContent = lesson.scriptureRef;
+      document.getElementById('lesson-scripture-quote').textContent = lesson.scriptureQuote;
+      document.getElementById('lesson-cross-refs').textContent = lesson.crossRefs || '';
+      document.getElementById('lesson-body-container').innerHTML = lesson.paragraphs
+        .map((p) => `<p style="margin:0 0 10px;">${escapeHtml(p)}</p>`)
+        .join('');
+      document.getElementById('lesson-steps-container').innerHTML = (lesson.steps || [])
+        .map((s) => `<p style="margin:0 0 6px;">&bull; ${escapeHtml(s)}</p>`)
+        .join('');
+      document.getElementById('lesson-declaration-text').textContent = lesson.declaration;
+    }
+
+    function renderLessonLibrary() {
+      const lessons = getAllLessons();
+      document.getElementById('library-count-badge').textContent = `${lessons.length} Lessons`;
+      document.getElementById('lesson-library-grid').innerHTML = lessons.map((l, idx) => {
+        const active = idx === state.activeLessonIndex;
+        return `
+          <div class="${active ? 'card-gold' : 'card'}" style="cursor:pointer; padding:16px;" onclick="selectLessonByIndex(${idx})">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+              <span class="font-mono xs" style="color:var(--gold-bright); font-weight:700;">${escapeHtml(l.number)}</span>
+              <span class="font-mono xs muted">${active ? '&#9733; ACTIVE' : escapeHtml(l.front)}</span>
+            </div>
+            <div class="font-display" style="font-size:15px; font-weight:700; margin-bottom:6px;">${escapeHtml(l.title)}</div>
+            <p class="xs muted" style="margin:0 0 10px;">${escapeHtml(l.paragraphs[0] || '')}</p>
+            <div class="xs font-mono" style="color:var(--gold-bright);">Open Study &rarr;</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectLessonByIndex(idx) {
+      stopBrotherNarration();
+      state.activeLessonIndex = idx;
+      saveState(false);
+      renderWatchTab();
+      renderLessonLibrary();
+      switchTab('watch');
+    }
+
+    function cycleLesson(delta) {
+      const total = getAllLessons().length;
+      const next = (state.activeLessonIndex + delta + total) % total;
+      selectLessonByIndex(next);
+    }
+
+    // Brother Voice Narration
+    let voiceList = [];
+    let speakingIndex = 0;
+    let speakingActive = false;
+
+    function loadVoicesSafe() {
+      try {
+        if (!('speechSynthesis' in window)) return;
+        voiceList = window.speechSynthesis.getVoices() || [];
+        if (!voiceList.length) return;
+        const sel = document.getElementById('voice-select');
+        const enVoices = voiceList.filter((v) => v.lang && v.lang.toLowerCase().startsWith('en'));
+        const pool = enVoices.length ? enVoices : voiceList;
+        sel.innerHTML = pool.map((v) => `<option value="${escapeHtml(v.name)}">${escapeHtml(v.name)}</option>`).join('');
+
+        // Prefer a deeper/male voice when available
+        const malePreferred = pool.find((v) =>
+          /male|daniel|david|guy|christopher|arthur|alex|george|ryan|nathan|mark|fred/i.test(v.name)
+        );
+        if (malePreferred) sel.value = malePreferred.name;
+      } catch (_) {}
+    }
+
+    function speakTextSafe(text, onDone = null) {
+      try {
+        if (!('speechSynthesis' in window)) {
+          showToast('Speech synthesis is not supported in this browser.');
+          return;
+        }
+        window.speechSynthesis.cancel();
+        const utt = new SpeechSynthesisUtterance(text);
+        const selectedName = document.getElementById('voice-select').value;
+        const vObj = voiceList.find((v) => v.name === selectedName);
+        if (vObj) utt.voice = vObj;
+        utt.rate = parseFloat(document.getElementById('voice-rate').value) || 0.95;
+        utt.pitch = parseFloat(document.getElementById('voice-pitch').value) || 0.78;
+        if (onDone) utt.onend = onDone;
+        window.speechSynthesis.speak(utt);
+      } catch (_) {}
+    }
+
+    function getNarrationChunks() {
+      const lessons = getAllLessons();
+      const l = lessons[state.activeLessonIndex] || lessons[0];
+      return [
+        `${l.title}. ${l.scriptureRef}. ${l.scriptureQuote}`,
+        l.paragraphs.join(' '),
+        `Daily steps: ${(l.steps || []).join(' ')}`,
+        `Watchman declaration: ${l.declaration}`
+      ];
+    }
+
+    function highlightSpeakingBlock(idx) {
+      for (let i = 0; i < 4; i++) {
+        const el = document.getElementById(`sec-block-${i}`);
+        if (!el) continue;
+        if (i === idx && speakingActive) el.classList.add('speaking-now');
+        else el.classList.remove('speaking-now');
+      }
+    }
+
+    function setVoiceUi(active, label) {
+      const dot = document.getElementById('voice-dot');
+      dot.className = active ? 'pulse-dot active' : 'pulse-dot';
+      document.getElementById('voice-status-text').textContent = label;
+      document.getElementById('voice-play-btn').innerHTML = active ? '&#9654; Brother Speaking...' : '&#9654; Speak Lesson';
+    }
+
+    function startBrotherNarration(idx = 0) {
+      const chunks = getNarrationChunks();
+      if (idx >= chunks.length) {
+        speakingActive = false;
+        speakingIndex = 0;
+        highlightSpeakingBlock(-1);
+        setVoiceUi(false, 'Lesson finished. Time for allotted prayer.');
+        return;
+      }
+      speakingIndex = idx;
+      speakingActive = true;
+      highlightSpeakingBlock(idx);
+      setVoiceUi(true, `Speaking block ${idx + 1} of 4...`);
+      speakTextSafe(chunks[idx], () => {
+        if (speakingActive) startBrotherNarration(idx + 1);
+      });
+    }
+
+    function pauseBrotherNarration() {
+      try {
+        if ('speechSynthesis' in window && window.speechSynthesis.speaking) {
+          window.speechSynthesis.pause();
+          speakingActive = false;
+          setVoiceUi(false, 'Paused.');
+        }
+      } catch (_) {}
+    }
+
+    function nextBrotherChunk() {
+      startBrotherNarration(speakingIndex + 1);
+    }
+
+    function stopBrotherNarration() {
+      try {
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      } catch (_) {}
+      speakingActive = false;
+      speakingIndex = 0;
+      highlightSpeakingBlock(-1);
+      setVoiceUi(false, 'Ready to lead this study aloud');
+    }
+
+    /* =====================================================================
+       8. MULTI-PHASE STUDY & ALLOTTED PRAYER TIMER
+       ===================================================================== */
+    let prayerRunning = false;
+    let prayerInterval = null;
+    let prayerSecondsRemaining = 15 * 60;
+
+    function getAllottedPrayerBlocks() {
+      const minsTotal = state.profile.durationMinutes || 60;
+      const prayerPool = Math.max(12, Math.round(minsTotal * 0.45));
+      const weights = [0.25, 0.25, 0.30, 0.20];
+      const mins = weights.map((w) => Math.max(3, Math.round(prayerPool * w)));
+
+      const spouseTarget = state.profile.spouseNote ? state.profile.spouseNote : 'your marriage and spouse';
+      const kidsTarget = state.profile.kidsNote ? state.profile.kidsNote : 'your children and home';
+      const focusTarget = state.profile.focusNote ? ` around ${state.profile.focusNote}` : '';
+
+      return [
+        {
+          minutes: mins[0],
+          title: '1. Surrender & Confession',
+          prompt: `Lord Jesus, I lay down control, pride, and self-reliance before You${focusTarget}. Cleanse my heart, break fleshly impulses, and lead me in truth.`
+        },
+        {
+          minutes: mins[1],
+          title: '2. Peace & Grace in Marriage',
+          prompt: `Father, I lift up ${spouseTarget}. Bring calm, patience, understanding, and grace into our home, and free me from scorekeeping and resentment.`
+        },
+        {
+          minutes: mins[2],
+          title: '3. Children & Household Integrity',
+          prompt: `Lord, guard ${kidsTarget} in wisdom, safety, and faith. Make me a steady, honorable presence they can trust every day.`
+        },
+        {
+          minutes: mins[3],
+          title: '4. Strength, Focus & Commissioning',
+          prompt: `Lord, sharpen my mind, fortify my spirit, and establish faithful work today. Send me out under Your grace and authority.`
+        }
+      ];
+    }
+
+    function fmtClock(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function renderPrayerTimer(resetSeconds = false) {
+      const blocks = getAllottedPrayerBlocks();
+      if (state.prayerPhaseIndex >= blocks.length) state.prayerPhaseIndex = 0;
+      const active = blocks[state.prayerPhaseIndex];
+
+      if (resetSeconds) {
+        prayerSecondsRemaining = active.minutes * 60;
+      }
+
+      const totalSecs = blocks.reduce((sum, b) => sum + b.minutes * 60, 0);
+      let elapsed = 0;
+      for (let i = 0; i < state.prayerPhaseIndex; i++) elapsed += blocks[i].minutes * 60;
+      elapsed += Math.max(0, active.minutes * 60 - prayerSecondsRemaining);
+      const pct = Math.min(100, Math.round((elapsed / Math.max(1, totalSecs)) * 100));
+
+      document.getElementById('watch-length-badge').textContent = `${state.profile.durationMinutes}m Watch`;
+      document.getElementById('prayer-phase-title').textContent = active.title;
+      document.getElementById('prayer-phase-sub').textContent = `Allotted Block ${state.prayerPhaseIndex + 1} of 4 • ${active.minutes} min`;
+      document.getElementById('prayer-phase-prompt').textContent = active.prompt;
+      document.getElementById('prayer-clock').textContent = fmtClock(prayerSecondsRemaining);
+      document.getElementById('prayer-pct-label').textContent = `${pct}%`;
+      document.getElementById('prayer-pct-bar').style.width = `${pct}%`;
+      document.getElementById('prayer-toggle-btn').textContent = prayerRunning ? 'Pause Watch Timer' : 'Start Watch Timer';
+
+      document.getElementById('prayer-blocks-list').innerHTML = blocks.map((b, idx) => {
+        const isCur = idx === state.prayerPhaseIndex;
+        const isDone = idx < state.prayerPhaseIndex;
+        return `
+          <button type="button" class="avenue-btn ${isCur ? 'selected' : ''}" style="padding:9px 12px;" onclick="selectPrayerPhase(${idx})">
+            <div>
+              <div class="font-mono xs" style="color:${isCur ? 'var(--gold-bright)' : 'var(--text-muted)'};">${b.minutes} min allotted</div>
+              <div class="small" style="font-weight:600;">${escapeHtml(b.title)}</div>
+            </div>
+            <span class="font-mono xs">${isCur ? 'ACTIVE' : isDone ? 'DONE' : `0${idx + 1}`}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectPrayerPhase(idx) {
+      clearInterval(prayerInterval);
+      prayerRunning = false;
+      state.prayerPhaseIndex = idx;
+      saveState(false);
+      renderPrayerTimer(true);
+    }
+
+    function togglePrayerClock() {
+      if (prayerRunning) {
+        clearInterval(prayerInterval);
+        prayerRunning = false;
+        renderPrayerTimer(false);
+        return;
+      }
+      prayerRunning = true;
+      renderPrayerTimer(false);
+
+      prayerInterval = setInterval(() => {
+        if (prayerSecondsRemaining > 0) {
+          prayerSecondsRemaining--;
+          renderPrayerTimer(false);
+        } else {
+          playSoftHarmonicChime(0.035);
+          const blocks = getAllottedPrayerBlocks();
+          if (state.prayerPhaseIndex < blocks.length - 1) {
+            state.prayerPhaseIndex++;
+            saveState(false);
+            renderPrayerTimer(true);
+            showToast(`Advanced to ${blocks[state.prayerPhaseIndex].title}.`);
+          } else {
+            clearInterval(prayerInterval);
+            prayerRunning = false;
+            renderPrayerTimer(false);
+            showToast('Allotted prayer blocks complete.');
+          }
+        }
+      }, 1000);
+    }
+
+    function advancePrayerPhase() {
+      const blocks = getAllottedPrayerBlocks();
+      if (state.prayerPhaseIndex < blocks.length - 1) {
+        selectPrayerPhase(state.prayerPhaseIndex + 1);
+      } else {
+        showToast('Already on final prayer block.');
+      }
+    }
+
+    function speakCurrentPrayerBlock() {
+      const b = getAllottedPrayerBlocks()[state.prayerPhaseIndex];
+      if (b) speakTextSafe(`${b.title}. ${b.prompt}`);
+    }
+
+    /* =====================================================================
+       9. BROTHERHOOD WALL & SHAREABLE JSON PACK / RELAY SYNC
+       ===================================================================== */
+    function setWallFilter(cat) {
+      state.wallFilter = cat;
+      saveState(false);
+      renderBrotherhoodWall();
+    }
+
+    function postWallEntry() {
+      const author = document.getElementById('wall-author-input').value.trim() || state.profile.name || 'Brother';
+      const category = document.getElementById('wall-cat-select').value;
+      const body = document.getElementById('wall-body-input').value.trim();
+      if (!body) {
+        showToast('Enter a message before posting.');
+        return;
+      }
+      state.wallPosts.unshift({
+        id: `wp-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        author: author.slice(0, 50),
+        category,
+        dateLabel: new Date().toLocaleDateString([], { month: 'short', day: 'numeric' }),
+        prayedCount: 1,
+        body: body.slice(0, 600)
+      });
+      if (state.wallPosts.length > 120) state.wallPosts = state.wallPosts.slice(0, 120);
+      document.getElementById('wall-body-input').value = '';
+      saveState(true);
+      renderBrotherhoodWall();
+      showToast('Posted to Brotherhood Wall.');
+    }
+
+    function incrementPrayedCount(postId) {
+      const post = state.wallPosts.find((p) => p.id === postId);
+      if (!post) return;
+      post.prayedCount = (Number(post.prayedCount) || 0) + 1;
+      saveState(true);
+      renderBrotherhoodWall();
+    }
+
+    function renderBrotherhoodWall() {
+      ['All', 'Praise Report', 'Encouragement', 'Prayer Request'].forEach((cat) => {
+        const btn = document.getElementById(`filter-${cat}`);
+        if (!btn) return;
+        btn.className = state.wallFilter === cat ? 'btn-sm btn-gold' : 'btn-sm btn-ghost';
+      });
+
+      const items = state.wallFilter === 'All'
+        ? state.wallPosts
+        : state.wallPosts.filter((p) => p.category === state.wallFilter);
+
+      document.getElementById('wall-feed-list').innerHTML = items.map((p) => `
+        <div class="inset-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <strong class="small">${escapeHtml(p.author)}</strong>
+              <span class="front-pill" style="font-size:10px;">${escapeHtml(p.category)}</span>
+            </div>
+            <span class="xs font-mono muted">${escapeHtml(p.dateLabel)}</span>
+          </div>
+          <p class="small" style="margin:0 0 8px;">${escapeHtml(p.body)}</p>
+          <button class="btn-sm btn-ghost" onclick="incrementPrayedCount('${escapeHtml(p.id)}')">
+            &#128591; Prayed / Amen (${Number(p.prayedCount) || 1})
+          </button>
+        </div>
+      `).join('');
+    }
+
+    // Strips privateNotes and optional family profile fields
+    function buildShareablePack() {
+      return {
+        app: 'Armor & Altar — A Brotherhood for Desperate Dads',
+        ministry: 'DESPERATE DAD DEVOTIONALS AND DEVELOPMENT',
+        schemaVersion: SCHEMA_VERSION,
+        customLessons: state.customLessons,
+        wallPosts: state.wallPosts
+      };
+    }
+
+    function mergeShareablePack(pack) {
+      if (!pack || typeof pack !== 'object') throw new Error('Invalid pack format');
+      let addedLessons = 0;
+      let addedPosts = 0;
+
+      if (Array.isArray(pack.customLessons)) {
+        const existingTitles = new Set(getAllLessons().map((l) => l.title));
+        pack.customLessons.forEach((l) => {
+          if (l && typeof l.title === 'string' && Array.isArray(l.paragraphs) && !existingTitles.has(l.title)) {
+            state.customLessons.push({
+              ...l,
+              id: `pack-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+              number: `Lesson ${String(getAllLessons().length + 1).padStart(2, '0')}`
+            });
+            existingTitles.add(l.title);
+            addedLessons++;
+          }
+        });
+      }
+
+      if (Array.isArray(pack.wallPosts)) {
+        const existingIds = new Set(state.wallPosts.map((p) => p.id));
+        pack.wallPosts.forEach((p) => {
+          if (p && typeof p.body === 'string' && !existingIds.has(p.id)) {
+            state.wallPosts.unshift({
+              id: p.id || `pack-post-${Date.now()}-${Math.random().toString(36).slice(2, 5)}`,
+              author: String(p.author || 'Brother').slice(0, 50),
+              category: ['Praise Report', 'Encouragement', 'Prayer Request'].includes(p.category) ? p.category : 'Encouragement',
+              dateLabel: String(p.dateLabel || 'Synced'),
+              prayedCount: Number(p.prayedCount) || 1,
+              body: String(p.body).slice(0, 600)
+            });
+            existingIds.add(p.id);
+            addedPosts++;
+          }
+        });
+      }
+
+      saveState(true);
+      renderAll();
+      showToast(`Merged ${addedPosts} wall post(s) and ${addedLessons} lesson(s).`);
+    }
+
+    function copyRelaySyncCode() {
+      try {
+        const rawJson = JSON.stringify(buildShareablePack());
+        const code = 'AA-PACK:' + btoa(unescape(encodeURIComponent(rawJson)));
+        const ta = document.createElement('textarea');
+        ta.value = code;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('Copied Brotherhood Relay Code.');
+      } catch (_) {
+        showToast('Could not copy Relay Code.');
+      }
+    }
+
+    function applyRelaySyncCode() {
+      const val = document.getElementById('relay-paste-input').value.trim();
+      if (!val) {
+        showToast('Paste a Relay Sync Code first.');
+        return;
+      }
+      try {
+        const b64 = val.startsWith('AA-PACK:') ? val.slice(8) : val;
+        const obj = JSON.parse(decodeURIComponent(escape(atob(b64))));
+        mergeShareablePack(obj);
+        document.getElementById('relay-paste-input').value = '';
+      } catch (_) {
+        showToast('Invalid Relay Sync Code.');
+      }
+    }
+
+    function exportJsonPack() {
+      const blob = new Blob([JSON.stringify(buildShareablePack(), null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'armor-and-altar-brotherhood-pack.json';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Exported Brotherhood JSON Pack.');
+    }
+
+    function importJsonPackFile(ev) {
+      const file = ev.target.files && ev.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          mergeShareablePack(JSON.parse(String(e.target.result || '{}')));
+        } catch (_) {
+          showToast('Invalid JSON Pack file.');
+        }
+        ev.target.value = '';
+      };
+      reader.readAsText(file);
+    }
+
+    /* =====================================================================
+       10. DAILY ARMOR, PRIVATE ARCHIVE, SHORTCUT GUIDE & STANDALONE DOWNLOAD
+       ===================================================================== */
+    function toggleArmorCheck(id) {
+      const k = todayIsoKey();
+      if (!state.armorByDate[k]) state.armorByDate[k] = {};
+      state.armorByDate[k][id] = !state.armorByDate[k][id];
+      saveState(true);
+      renderArmorTab();
+    }
+
+    function calcWatchStreak() {
+      let streak = 0;
+      const d = new Date();
+      for (let i = 0; i < 365; i++) {
+        const key = d.toISOString().slice(0, 10);
+        const doneCount = Object.values(state.armorByDate[key] || {}).filter(Boolean).length;
+        if (doneCount >= 3) streak++;
+        else if (i > 0) break;
+        d.setDate(d.getDate() - 1);
+      }
+      return streak;
+    }
+
+    function renderArmorTab() {
+      const k = todayIsoKey();
+      const map = state.armorByDate[k] || {};
+      document.getElementById('armor-date-str').textContent = new Date().toLocaleDateString([], {
+        weekday: 'short',
+        month: 'short',
+        day: 'numeric'
+      });
+      document.getElementById('armor-streak-num').textContent = calcWatchStreak();
+
+      document.getElementById('armor-checklist-box').innerHTML = ARMOR_ITEMS.map((item) => {
+        const checked = !!map[item.id];
+        return `
+          <div class="inset-box" style="cursor:pointer; border-color:${checked ? 'var(--emerald)' : 'var(--border-subtle)'}; background-color:${checked ? 'rgba(16, 185, 129, 0.12)' : 'var(--bg-obsidian)'};" onclick="toggleArmorCheck('${item.id}')">
+            <div style="display:flex; align-items:flex-start; gap:10px;">
+              <span class="font-mono xs" style="padding:2px 6px; border-radius:6px; background:${checked ? 'var(--emerald)' : 'var(--bg-elevated)'}; color:${checked ? '#090b10' : 'var(--text-muted)'}; font-weight:700;">
+                ${checked ? 'OK' : '--'}
+              </span>
+              <div>
+                <div class="small" style="font-weight:700; ${checked ? 'text-decoration:line-through; color:#a7f3d0;' : ''}">${escapeHtml(item.title)}</div>
+                <div class="xs muted">${escapeHtml(item.desc)}</div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const weekHtml = [];
+      for (let i = 6; i >= 0; i--) {
+        const d = new Date();
+        d.setDate(d.getDate() - i);
+        const key = d.toISOString().slice(0, 10);
+        const dayLetter = d.toLocaleDateString([], { weekday: 'narrow' });
+        const cnt = Object.values(state.armorByDate[key] || {}).filter(Boolean).length;
+        const passed = cnt >= 3;
+        weekHtml.push(`
+          <div class="inset-box" style="padding:8px 4px; border-color:${passed ? 'var(--border-gold)' : 'var(--border-subtle)'};">
+            <div class="font-mono xs" style="color:${passed ? 'var(--gold-bright)' : 'var(--text-muted)'}; font-weight:700;">${escapeHtml(dayLetter)}</div>
+            <div class="font-mono xs" style="margin-top:2px;">${cnt}/5</div>
+          </div>
+        `);
+      }
+      document.getElementById('armor-week-box').innerHTML = weekHtml.join('');
+    }
+
+    function savePrivateNote() {
+      const inp = document.getElementById('private-note-input');
+      const txt = inp.value.trim();
+      if (!txt) {
+        showToast('Write a private note first.');
+        return;
+      }
+      const now = new Date();
+      state.privateNotes.unshift({
+        date: now.toLocaleDateString([], { month: 'short', day: 'numeric' }),
+        time: now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        text: txt
+      });
+      if (state.privateNotes.length > 80) state.privateNotes = state.privateNotes.slice(0, 80);
+      inp.value = '';
+      saveState(true);
+      renderPrivateNotes();
+      showToast('Saved private note locally.');
+    }
+
+    function renderPrivateNotes() {
+      const box = document.getElementById('private-notes-list');
+      if (!state.privateNotes.length) {
+        box.innerHTML = `<div class="inset-box xs muted">No private notes saved yet.</div>`;
+        return;
+      }
+      box.innerHTML = state.privateNotes.map((n) => `
+        <div class="inset-box">
+          <div style="display:flex; justify-content:space-between;" class="font-mono xs" style="color:var(--gold-bright);">
+            <span style="color:var(--gold-bright);">${escapeHtml(n.date)}</span>
+            <span class="muted">${escapeHtml(n.time)}</span>
+          </div>
+          <p class="small" style="margin:4px 0 0;">${escapeHtml(n.text)}</p>
+        </div>
+      `).join('');
+    }
+
+    function detectPlatformShortcut() {
+      const ua = navigator.userAgent || '';
+      const ios = /iPhone|iPad|iPod/i.test(ua);
+      const mac = /Macintosh|Mac OS X/i.test(ua) && !ios;
+      const win = /Windows/i.test(ua);
+      const android = /Android/i.test(ua);
+      const httpsMode = /^https?:/i.test(window.location.protocol);
+
+      let title = 'Browser Shortcut';
+      let steps = 'Use your browser menu to create a shortcut or pin to your home screen/desktop.';
+
+      if (ios) {
+        title = 'Apple iPhone / iPad';
+        steps = httpsMode
+          ? 'In Safari, tap Share (up-arrow box) → "Add to Home Screen".'
+          : 'Opened via local file. For reliable iOS Safari Home Screen icons, host on HTTPS (e.g., GitHub Pages or Netlify).';
+      } else if (mac) {
+        title = 'Apple Mac';
+        steps = 'Chrome/Edge: menu → "Cast, save, and share" → "Create shortcut…". Safari: File → "Add to Dock".';
+      } else if (win) {
+        title = 'Windows PC';
+        steps = 'Chrome/Edge: three-dot menu → "Cast, save, and share" (or "Apps") → "Create shortcut…" or "Install this site as an app".';
+      } else if (android) {
+        title = 'Android Device';
+        steps = 'Chrome: three-dot menu → "Add to Home screen" or "Install app".';
+      }
+
+      document.getElementById('device-detect-title').textContent = title;
+      document.getElementById('device-detect-steps').textContent = steps;
+    }
+
+    function openShortcutModal() {
+      detectPlatformShortcut();
+      document.getElementById('shortcut-modal').classList.remove('hidden');
+    }
+
+    function closeShortcutModal() {
+      document.getElementById('shortcut-modal').classList.add('hidden');
+    }
+
+    function downloadWebManifest() {
+      const manifest = {
+        name: 'Armor & Altar — A Brotherhood for Desperate Dads',
+        short_name: 'Armor & Altar',
+        description: 'Owned and operated under DESPERATE DAD DEVOTIONALS AND DEVELOPMENT.',
+        start_url: './index.html',
+        display: 'standalone',
+        background_color: '#090b10',
+        theme_color: '#090b10'
+      };
+      const blob = new Blob([JSON.stringify(manifest, null, 2)], { type: 'application/manifest+json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'manifest.json';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Downloaded manifest.json.');
+    }
+
+    function downloadStandaloneApp() {
+      try {
+        const clone = document.documentElement.cloneNode(true);
+        ['toast-box', 'guard-banner', 'wake-modal', 'alarm-modal', 'shortcut-modal'].forEach((id) => {
+          const el = clone.querySelector(`#${id}`);
+          if (el) el.classList.add('hidden');
+        });
+        const output = '<!DOCTYPE html>\n' + clone.outerHTML;
+        const blob = new Blob([output], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'armor-and-altar.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Downloaded standalone armor-and-altar.html.');
+      } catch (_) {
+        showToast('Could not download standalone file in this frame.');
+      }
+    }
+
+    /* =====================================================================
+       11. TAB NAVIGATION, LIVE CLOCK & STARTUP
+       ===================================================================== */
+    function switchTab(tabName) {
+      const valid = ['watch', 'forge', 'wall', 'armor'].includes(tabName) ? tabName : 'watch';
+      state.activeTab = valid;
+      saveState(false);
+
+      ['watch', 'forge', 'wall', 'armor'].forEach((t) => {
+        const panel = document.getElementById(`panel-${t}`);
+        const btn = document.getElementById(`tab-${t}`);
+        if (panel) panel.classList.toggle('hidden', t !== valid);
+        if (btn) { btn.classList.toggle('active', t === valid); btn.setAttribute('aria-current', t === valid ? 'page' : 'false'); }
+      });
+    }
+
+    function tickClock() {
+      try {
+        const now = new Date();
+        const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        document.getElementById('live-clock').textContent = timeStr;
+        document.getElementById('wake-clock').textContent = timeStr;
+
+        const [ah, am] = state.alarm.time.split(':').map(Number);
+        const target = new Date(now);
+        target.setHours(ah, am, 0, 0);
+        if (now > target) target.setDate(target.getDate() + 1);
+        const diffMs = target - now;
+        document.getElementById('next-watch-label').textContent =
+          `Watch: ${Math.floor(diffMs / 3600000)}h ${Math.floor((diffMs % 3600000) / 60000)}m`;
+
+        if (state.alarm.snoozeUntil && Date.now() >= state.alarm.snoozeUntil) {
+          state.alarm.snoozeUntil = null;
+          saveState(false);
+          openWakeModal(false);
+          return;
+        }
+
+        if (state.alarm.enabled) {
+          const dKey = todayIsoKey();
+          const dow = now.getDay();
+          let activeDay = true;
+          if (state.alarm.recurrence === 'Weekdays' && (dow === 0 || dow === 6)) activeDay = false;
+          if (state.alarm.recurrence === 'Sun-Fri' && dow === 6) activeDay = false;
+
+          if (
+            activeDay &&
+            now.getHours() === ah &&
+            now.getMinutes() === am &&
+            now.getSeconds() < 5 &&
+            state.alarm.lastTriggeredDate !== dKey
+          ) {
+            openWakeModal(false);
+          }
+        }
+
+        // Check Sunday 3:00 AM auto-forge periodically
+        if (now.getSeconds() === 0) {
+          runWeeklySundayForge(false);
+        }
+      } catch (_) {}
+    }
+
+    function renderForgeTab() {
+      renderWeeklyForgeStatus();
+      renderBattleFrontsGrid();
+      syncProfileInputs();
+      renderLessonLibrary();
+    }
+
+    function renderAll() {
+      renderAlarmHeader();
+      renderWatchTab();
+      renderPrayerTimer(true);
+      renderForgeTab();
+      renderBrotherhoodWall();
+      renderArmorTab();
+      renderPrivateNotes();
+      switchTab(state.activeTab);
+      tickClock();
+    }
+
+    window.onload = function () {
+      loadState();
+      if ('speechSynthesis' in window) {
+        loadVoicesSafe();
+        window.speechSynthesis.onvoiceschanged = loadVoicesSafe;
+      }
+      runWeeklySundayForge(false);
+      renderAll();
+      setInterval(tickClock, 1000);
+    };
+  </script>
+</body>
+</html>
